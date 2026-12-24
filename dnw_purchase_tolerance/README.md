@@ -1,6 +1,6 @@
 # Receipt Tolerance
 
-Set once how much difference is acceptable on a receipt. Odoo 19, Community and Enterprise.
+Set once how much difference is acceptable on a receipt. Odoo 17, Community and Enterprise.
 
 - A small shortage closes the order line: no backorder question and no backorder.
 - Too much opens a window that asks for a reason, or is blocked.
@@ -54,12 +54,12 @@ A rule with 5% over, 0.5% under and action Warn:
 | Inventory user, purchase user | Read |
 | Inventory administrator, purchase administrator | Read, create, change, delete |
 
-**Pass tolerance limits** (under Supply Chain, **Tolerance Limits**) is needed to pass a block.
+**Pass tolerance limits** (under Inventory, **Tolerance Limits**) is needed to pass a block.
 Inventory administrators have it by default.
 
 A warehouse user without Purchase rights can validate and continue past a warning, and so can a
-purchase user who is allowed to validate receipts. With Sales installed, Odoo itself refuses
-receipts to a user without Inventory rights.
+purchase user who is allowed to validate receipts. With the Enterprise Quality app installed, Odoo
+itself refuses receipts to a user without Inventory rights.
 
 ## Before you use it
 
@@ -77,20 +77,22 @@ receipts to a user without Inventory rights.
   Barcode announces a backorder for a line that is closed. It installs itself when Barcode is
   installed. Tested in a desktop browser only, without a scanner or a phone.
 - Odoo stores move quantities in the product unit with 2 decimals. With a large product unit
-  such as tonnes, set more decimals in "Product Unit" for exact figures.
+  such as tonnes, set more decimals in "Product Unit of Measure" for exact figures.
 
 - Deliveries, internal transfers and vendor bills are not checked.
-- With **Unordered Products** on Allow, Odoo works as without the module: a user without
-  Purchase rights gets Odoo's access error when the receipt has a product that is not on
-  the order.
+- Odoo 17 does not add an accepted unordered product to the purchase order. It is received into
+  stock. After a warning was passed, the notes name it.
 - Kit lines are not checked and not closed. A kit part added by hand counts as not ordered.
 - Orders approved before the installation have no limits.
 - Raising the ordered quantity after a close brings the closed rest back.
 - An exchange return with "Update quantities on SO/PO" off can be blocked.
 - Only a direct `_action_done` call from code passes a Warn rule without a reason.
 - One blocked receipt stops all receipts validated together.
-- With multi-step deliveries, the note is on the linked transfer that exists at that moment,
-  for example the pick.
+- With two or three step receipts, Odoo 17 makes the next transfers when the order is confirmed, for the
+  full quantity. After a short close they still show it. Choose **No Backorder** there. Plain Odoo 17
+  does the same. Two steps are tested.
+- With multi-step deliveries, the note is on the transfer to the customer (from the code, tested
+  with one step).
 - Do not install together with OCA `purchase_stock_restrict_over_receipt`, which blocks every
   excess (from its description, not tested).
 
@@ -101,10 +103,8 @@ receipts to a user without Inventory rights.
   `dnw_tolerance_over`, `dnw_tolerance_under`, `dnw_tolerance_action` on purchase order lines.
   Users and imports cannot write the last four.
 - Extended methods: `purchase.order.button_approve`, `purchase.order.line.create` and `write`,
-  `stock.picking._check_backorder`, `stock.move._action_done`, `_create_backorder` and
-  `_action_synch_order`.
-- After a user continues in the window, Odoo adds the extra product to the order with system
-  rights.
+  `stock.picking._check_backorder`, `stock.move._action_done` and
+  `_split`.
 - Uninstalling removes the rules, fields and saved limits. Orders, receipts and notes stay.
 
 ## Tests

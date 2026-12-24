@@ -1,6 +1,6 @@
 # Receipt tolerance: requirements
 
-Odoo 19, Community and Enterprise. Modules `dnw_stock_tolerance` (base) and `dnw_purchase_tolerance`.
+Odoo 17, Community and Enterprise. Modules `dnw_stock_tolerance` (base) and `dnw_purchase_tolerance`.
 
 ## Background
 
@@ -21,12 +21,12 @@ Odoo has no setting for how much difference is acceptable on a receipt. A buyer 
 
 ## Gap
 
-| Need | Standard Odoo 19 | Module adds |
+| Need | Standard Odoo 17 | Module adds |
 |---|---|---|
 | Limit on receiving too much | None in Community. Enterprise: Barcode has "Allow extra products" (other products only). Quality tolerance is for measured values | A percentage with Allow, Warn or Block |
 | Close a small shortage | Ask, Always or Never per operation type. No percentage | A percentage per order line |
 | Limits per product, category, vendor, company | None | Rules |
-| Products not on the order | Added to the order after validation | Allow, Warn or Block |
+| Products not on the order | Received without a question, and not added to the order | Allow, Warn or Block |
 | Reason and permission | None | Both, written in the history |
 
 ## Requirements
@@ -51,10 +51,10 @@ Accept:
 - A move without an order line counts for the first line of the same product with ordered quantity above 0.
 - Only lines receiving more than 0 now are checked.
 
-**TOL-06 Close enough** (must). If total >= ordered × (1 − under %), rounded up to the "Product Unit" precision, and below ordered, the line is closed: no backorder question, no backorder. Ordered quantity is never changed. A line is not closed while another receipt move of it (vendor, transit or subcontract source, not done or cancelled) is open outside this validation: then no note, and Odoo behaves as usual. The Enterprise Barcode screen needs its bridge module, see known limits.
-Accept: other short lines on the same receipt still get Odoo's question and backorder. Works also with operation type "Always". Odoo's "Split" button works as before. Under 0 closes nothing.
+**TOL-06 Close enough** (must). If total >= ordered × (1 − under %), rounded up to the "Product Unit of Measure" precision, and below ordered, the line is closed: no backorder question, no backorder. Ordered quantity is never changed. A line is not closed while another receipt move of it (vendor, transit or subcontract source, not done or cancelled) is open outside this validation: then no note, and Odoo behaves as usual. The Enterprise Barcode screen needs its bridge module, see known limits.
+Accept: other short lines on the same receipt still get Odoo's question and backorder. Works also with operation type "Always". Under 0 closes nothing.
 
-**TOL-07 Too much** (must). Too much: total > ordered × (1 + over %), rounded down to the "Product Unit" precision. Exactly on the limit is allowed. Checked before validation, also for part receipts.
+**TOL-07 Too much** (must). Too much: total > ordered × (1 + over %), rounded down to the "Product Unit of Measure" precision. Exactly on the limit is allowed. Checked before validation, also for part receipts.
 Accept: 1,050 passes, 1,050.5 does not, on 1,000 at 5%.
 
 **TOL-08 Allow, Warn, Block** (must).
@@ -71,13 +71,13 @@ Accept: the block also applies to validation by code or API. It is passed only w
 Accept: nothing is written if the user cancels a window.
 
 **TOL-11 Unordered products** (must). Company setting Allow (default), Warn or Block. Unordered: a move on a purchase receipt whose product is on no order line with ordered quantity above 0 (kit parts excepted).
-Accept: checked before Odoo adds it to the order. Works without any rule. Permission as TOL-08.
+Accept: checked before the goods enter stock. Works without any rule. Permission as TOL-08.
 
 **TOL-12 Kits** (must). Moves whose product differs from the order line's product are not checked or closed.
 Accept: exact and partial kit receipts behave as Odoo. No dependency on manufacturing.
 
 **TOL-13 Other flows** (must). Dropship, subcontracting and transit vendors follow the same rules. Later steps of two and three step receipts, returns to vendor, receipts without purchase order, POS and manufacturing are not checked.
-Accept: 998 closed at the first step moves through the next step with no new question.
+Accept: 998 closed at the first step. Odoo 17 has already made the next transfer for 1,000, so it asks its backorder question there, as it does without the module.
 
 **TOL-14 Billed on ordered quantity** (must). A line whose product has Control Policy "On ordered quantities" is never closed by a rule. The excess check still applies.
 Accept: 998 of 1,000 asks the backorder question.
@@ -101,7 +101,7 @@ Accept: rules, fields and saved limits go. Orders, receipts and notes stay. Odoo
 - Field **Receipt Tolerance**: product form (Purchase tab, block **Receiving**, visible to every purchase user), product category form, vendor form (Sales & Purchase tab, Purchase group).
 - Settings > Purchase, block **Receipt Tolerance**: **Default Receipt Tolerance**, **Unordered Products**.
 - Purchase order lines, optional columns, hidden by default: **Over %**, **Under %**.
-- Permission: privilege **Tolerance Limits** (category Supply Chain), group **Pass tolerance limits**.
+- Permission: category **Tolerance Limits** (under Inventory), group **Pass tolerance limits**.
 
 ### Fields and help
 
@@ -140,14 +140,14 @@ Field **Reason** (required). Buttons **Continue**, **Go back**.
 - On a delivery: `{receipt} ({order}) closed {qty} {unit} of {product} short, within tolerance. No more is coming from that order line. Check whether this delivery can go out with less.`
 
 ## Out of scope and known limits
-Out of scope: deliveries, internal transfers, vendor bill checks, Odoo 18.
+Out of scope: deliveries, internal transfers, vendor bill checks.
 
 - A delivery not linked to the order (make to stock) gets no note.
 - A reordering rule may buy the missing quantity again.
 - Raising the ordered quantity after a close brings the closed rest back.
 - An exchange return with "Update quantities on SO/PO" off can be blocked.
 - Only a direct `_action_done` call from code passes a Warn rule without a reason.
-- Odoo stores move quantities in the product unit with 2 decimals. With a large product unit such as tonnes, set more decimals in "Product Unit" for exact figures.
+- Odoo stores move quantities in the product unit with 2 decimals. With a large product unit such as tonnes, set more decimals in "Product Unit of Measure" for exact figures.
 - One blocked receipt stops all receipts validated together.
 - Enterprise Barcode needs the bridge module Receipt Tolerance Barcode, see [its requirements](barcode-requirements.md). Without it Barcode announces a backorder for a line that is closed. Barcode was tested in a desktop browser only, without a scanner or a phone.
 - Do not install together with OCA `purchase_stock_restrict_over_receipt`, which blocks every excess (from its description, not tested).
@@ -158,7 +158,7 @@ Out of scope: deliveries, internal transfers, vendor bill checks, Odoo 18.
 |---|---|---|
 | Menus | Both menus, different names | The plan names both places; the base works alone |
 | Default holder of the permission | Inventory administrators | The plan's warehouse manager |
-| How the permission is shown | Own privilege under Supply Chain | Easy to find |
+| How the permission is shown | Own category under Inventory | Easy to find |
 | Reason for a direct Block pass | Permission and reason both required | Safest |
 | Control Policy is read | At validation, not saved | The bill follows the current product |
 | Line with ordered quantity 0 | Counts as not ordered | Nothing was agreed |

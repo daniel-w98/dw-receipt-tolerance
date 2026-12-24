@@ -1,6 +1,6 @@
 # Receipt Tolerance: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 17, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 
@@ -21,7 +21,7 @@ The module needs the base module Stock Tolerance Rules. It is installed with it.
 2. Open **Purchase > Configuration > Receipt Tolerances** and click **New**. Enter a name, **Over %**, **Under %** and an **Action**.
 3. Choose the rule in the **Receipt Tolerance** field on a product (Purchase tab, block Receiving), a product category, or a vendor (Sales & Purchase tab). For all other products, set **Default Receipt Tolerance** in **Settings > Purchase**.
 4. In the same settings block, choose what happens with **Unordered Products**: Allow, Warn or Block.
-5. Give **Pass tolerance limits** (Supply Chain, Tolerance Limits) to the people who may pass a block. Inventory administrators have it by default.
+5. Give **Pass tolerance limits** (Inventory, Tolerance Limits) to the people who may pass a block. Inventory administrators have it by default.
 
 ![The list of rules](../dnw_purchase_tolerance/static/description/04_tolerance_rule_ce.png)
 
@@ -87,10 +87,10 @@ Block: order 500 kg with 2% over and action Block. The limit is 510 kg. A receip
 No. There is no rule after installation, and unordered products are allowed.
 
 **Can the warehouse work without Purchase rights?**
-Yes. A warehouse user can validate, continue past a warning and get the notes. If Unordered Products is Allow, Odoo itself can refuse an extra product to a user without Purchase rights, as it does without the module.
+Yes. A warehouse user can validate, continue past a warning and get the notes.
 
 **A purchase user cannot validate receipts.**
-With Sales installed, Odoo itself refuses receipts to a user without Inventory rights.
+With the Enterprise Quality app installed, Odoo itself refuses receipts to a user without Inventory rights.
 
 **Why was my line not closed?**
 Check these: the order was approved before installation or without a rule; the product is billed on ordered quantities; another receipt for the line is still open; the shortage is larger than the limit.
@@ -107,11 +107,12 @@ Yes. Rules, fields and saved limits are removed. Orders, receipts and notes stay
 - A product billed on ordered quantities (Control Policy) is never closed short, because the bill would be for the full quantity. The check for too much still applies.
 - In Enterprise Barcode, the bridge module Receipt Tolerance Barcode installs itself, and Barcode asks about a backorder only for lines that really get one. Tested in a desktop browser only, without a scanner or a phone.
 - A closed shortage is not coming. A sales delivery that waits for the full quantity stays short. Only linked deliveries (make to order) get a note.
+- With two or three step receipts, Odoo 17 has already made the next transfers for the full quantity. Choose **No Backorder** there, as without the module.
 - A reordering rule may buy the missing quantity again.
 - A line is not closed while another receipt for it is still open.
 - Orders approved before the installation have no limits.
 - Kit lines are not checked and not closed.
-- Odoo keeps move quantities in the product unit with 2 decimals. With a large unit such as tonnes, set more decimals in "Product Unit" for exact figures.
+- Odoo keeps move quantities in the product unit with 2 decimals. With a large unit such as tonnes, set more decimals in "Product Unit of Measure" for exact figures.
 - One blocked receipt stops all receipts validated together.
 - Raising the ordered quantity after a close brings the closed rest back.
 - An exchange return with "Update quantities on SO/PO" off can be blocked.

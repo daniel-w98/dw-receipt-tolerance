@@ -33,9 +33,9 @@ class DnwStockToleranceWarningLine(models.TransientModel):
     product_id = fields.Many2one('product.product')
     uom_id = fields.Many2one('uom.uom')
     unordered = fields.Boolean()
-    ordered = fields.Float(digits='Product Unit')
-    allowed = fields.Float(digits='Product Unit')
-    total = fields.Float(digits='Product Unit')
+    ordered = fields.Float(digits='Product Unit of Measure')
+    allowed = fields.Float(digits='Product Unit of Measure')
+    total = fields.Float(digits='Product Unit of Measure')
     description = fields.Text(string='Problem', compute='_compute_description')
 
     @api.depends('product_id', 'uom_id', 'unordered', 'ordered', 'allowed', 'total')
@@ -46,9 +46,9 @@ class DnwStockToleranceWarningLine(models.TransientModel):
             values = {
                 'product': line.product_id.display_name,
                 'unit': line.uom_id.name,
-                'ordered': formatLang(self.env, line.ordered, dp='Product Unit'),
-                'allowed': formatLang(self.env, line.allowed, dp='Product Unit'),
-                'total': formatLang(self.env, line.total, dp='Product Unit'),
+                'ordered': formatLang(self.env, line.ordered, dp='Product Unit of Measure'),
+                'allowed': formatLang(self.env, line.allowed, dp='Product Unit of Measure'),
+                'total': formatLang(self.env, line.total, dp='Product Unit of Measure'),
             }
             if line.unordered:
                 line.description = _(

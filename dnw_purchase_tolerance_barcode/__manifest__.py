@@ -1,6 +1,6 @@
 {
     'name': 'Receipt Tolerance Barcode',
-    'version': '19.0.1.0.0',
+    'version': '17.0.1.0.0',
     'category': 'Supply Chain/Purchase',
     'summary': 'Barcode asks about a backorder only for lines that will really get one',
     'description': """
@@ -17,7 +17,7 @@ A line that closes within tolerance is not announced as a backorder.
         'web.assets_backend': [
             'dnw_purchase_tolerance_barcode/static/src/barcode_picking_model.js',
         ],
-        'web.assets_unit_tests': [
+        'web.qunit_suite_tests': [
             'dnw_purchase_tolerance_barcode/static/tests/*.test.js',
         ],
     },

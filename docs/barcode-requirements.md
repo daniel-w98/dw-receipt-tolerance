@@ -1,6 +1,6 @@
 # Receipt tolerance in Barcode: requirements
 
-Odoo 19 Enterprise, Barcode app. New module `dnw_purchase_tolerance_barcode`, name **Receipt Tolerance Barcode**.
+Odoo 17 Enterprise, Barcode app. New module `dnw_purchase_tolerance_barcode`, name **Receipt Tolerance Barcode**.
 
 ## Problem
 

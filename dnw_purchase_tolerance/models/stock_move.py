@@ -3,6 +3,7 @@ from collections import defaultdict
 from markupsafe import Markup
 
 from odoo import _, models
+from odoo.tools import float_compare
 from odoo.tools.misc import formatLang
 
 
@@ -59,7 +60,7 @@ class StockMove(models.Model):
                 continue
             uom = line._dnw_get_uom()
             now = sum(move._dnw_get_quantity(uom) for move in moves)
-            if uom.compare(now, 0) > 0:
+            if float_compare(now, 0, precision_rounding=uom.rounding) > 0:
                 yield line, line._dnw_get_received_before() + now, moves
 
     def _dnw_get_problems(self):
@@ -72,7 +73,7 @@ class StockMove(models.Model):
                 continue
             uom = line._dnw_get_uom()
             allowed = line._dnw_get_limit(line.dnw_tolerance_over, 'DOWN')
-            if uom.compare(total, allowed) > 0:
+            if float_compare(total, allowed, precision_rounding=uom.rounding) > 0:
                 problems.append({
                     'vals': {
                         'product_id': line.product_id.id, 'uom_id': uom.id,
@@ -100,14 +101,6 @@ class StockMove(models.Model):
             })
         return problems
 
-    def _action_synch_order(self):
-        """An extra product accepted in the window must reach the order, also without purchase
-        rights. Every other move keeps the user's own rights."""
-        listed = self._dnw_get_warning().line_ids.filtered('unordered').product_id
-        accepted = self.filtered(lambda m: m.product_id in listed and not m.purchase_line_id)
-        super(StockMove, accepted.sudo())._action_synch_order()
-        return super(StockMove, self - accepted)._action_synch_order()
-
     def _dnw_get_lines_to_close(self):
         """Order lines that are short within tolerance, with the total they reach."""
         lines = {}
@@ -121,9 +114,10 @@ class StockMove(models.Model):
             if line.move_ids.filtered(
                     lambda m: m.state not in ('done', 'cancel') and m._dnw_is_from_vendor()) - self:
                 continue
-            compare = line._dnw_get_uom().compare
-            if (compare(total, line._dnw_to_uom(line.product_qty)) < 0
-                    and compare(total, line._dnw_get_limit(-line.dnw_tolerance_under, 'UP')) >= 0):
+            rounding = line._dnw_get_uom().rounding
+            least = line._dnw_get_limit(-line.dnw_tolerance_under, 'UP')
+            if (float_compare(total, line._dnw_to_uom(line.product_qty), precision_rounding=rounding) < 0
+                    and float_compare(total, least, precision_rounding=rounding) >= 0):
                 lines[line] = total
         return lines
 
@@ -133,10 +127,11 @@ class StockMove(models.Model):
             lambda move: move.state not in ('done', 'cancel')
             and move.sudo()._dnw_get_order_line() in lines)
 
-    def _create_backorder(self):
-        """Leave out the closed moves. The marker is only set during validation, not by Split."""
-        closed = self.env.context.get('dnw_close_move_ids', [])
-        return super(StockMove, self.filtered(lambda m: m.id not in closed))._create_backorder()
+    def _split(self, qty, restrict_partner_id=False):
+        """Split off nothing from a closed move. The marker is only set during validation."""
+        if self.id in self.env.context.get('dnw_close_move_ids', []):
+            return []
+        return super()._split(qty, restrict_partner_id=restrict_partner_id)
 
     def _action_done(self, cancel_backorder=False):
         """Close short lines within tolerance and write it in the history."""
@@ -168,9 +163,9 @@ class StockMove(models.Model):
                 'order': line.order_id.name,
                 'product': line.product_id.display_name,
                 'unit': uom.name,
-                'ordered': formatLang(self.env, ordered, dp='Product Unit'),
-                'received': formatLang(self.env, total, dp='Product Unit'),
-                'missing': formatLang(self.env, ordered - total, dp='Product Unit'),
+                'ordered': formatLang(self.env, ordered, dp='Product Unit of Measure'),
+                'received': formatLang(self.env, total, dp='Product Unit of Measure'),
+                'missing': formatLang(self.env, ordered - total, dp='Product Unit of Measure'),
             }
             sentence = _(
                 "%(receipt)s closed within tolerance. %(product)s: ordered %(ordered)s %(unit)s, "
@@ -195,5 +190,5 @@ class StockMove(models.Model):
             moves = moves.move_dest_ids - seen
         return seen.filtered(
             lambda move: move.state not in ('done', 'cancel')
-            and 'customer' in (move.location_dest_id.usage, move.location_final_id.usage)
+            and move.location_dest_id.usage == 'customer'
         ).picking_id

@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <!-- not inside "bill": Odoo shows that group to purchase administrators only -->
             <group name="bill" position="after">
-                <group string="Receiving" name="dnw_receiving" invisible="type != 'consu'">
+                <group string="Receiving" name="dnw_receiving" invisible="type not in ('consu', 'product')">
                     <field name="dnw_receipt_tolerance_id"/>
                 </group>
             </group>

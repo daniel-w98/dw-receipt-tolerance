@@ -1,4 +1,5 @@
 from odoo import models
+from odoo.tools import float_compare
 
 
 class StockPicking(models.Model):
@@ -11,8 +12,10 @@ class StockPicking(models.Model):
         closed = moves._dnw_get_moves_to_close(moves._dnw_get_lines_to_close())
         if not closed:
             return pickings
+        digits = self.env['decimal.precision'].precision_get('Product Unit of Measure')
         return pickings.filtered(lambda picking: any(
             move not in closed and move.state != 'cancel'
-            and move.product_uom.compare(
-                move._get_picked_quantity() if move.picked else 0, move.product_uom_qty) < 0
+            and float_compare(
+                move._get_picked_quantity() if move.picked else 0, move.product_uom_qty,
+                precision_digits=digits) < 0
             for move in picking.move_ids))

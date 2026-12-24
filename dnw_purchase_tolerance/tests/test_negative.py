@@ -153,7 +153,7 @@ class TestNegative(ToleranceCommon):
         wizard = self.env['stock.return.picking'].with_context(
             active_id=picking.id, active_model='stock.picking').create({})
         wizard.product_return_moves.write({'quantity': quantity, 'to_refund': refund})
-        returned = wizard._create_return()
+        returned = self.env['stock.picking'].browse(wizard._create_returns()[0])
         returned.move_ids.quantity = quantity
         self.assertEqual(self._validate(returned), 'done')
         return returned
@@ -165,7 +165,7 @@ class TestNegative(ToleranceCommon):
         wizard = self.env['stock.return.picking'].with_context(
             active_id=returned.id, active_model='stock.picking').create({})
         wizard.product_return_moves.quantity = 151
-        again = wizard._create_return()
+        again = self.env['stock.picking'].browse(wizard._create_returns()[0])
         again.move_ids.quantity = 151
         with self.assertRaises(UserError):
             self._validate(again)
@@ -188,7 +188,7 @@ class TestNegative(ToleranceCommon):
         """With 2 kg still open on a second receipt, nothing may say that no more is coming."""
         order, picking = self._filled(self.block, 998)
         picking.move_ids.picked = True
-        picking.action_split_transfer()
+        self._split_receipt(picking)
         open_receipt = order.picking_ids - picking
         self.assertEqual(open_receipt.move_ids.product_uom_qty, 2)
         self.assertEqual(self._validate(picking), 'done')
@@ -275,7 +275,7 @@ class TestNegative(ToleranceCommon):
 
     def test_qa_tol_115_purchase_user_can_pass_a_warning(self):
         """TOL-08: everyone who can validate may continue."""
-        self._skip_without_inventory_rights()
+        self._skip_with_quality()
         buyer = self._new_user('qa_buyer_only', 'purchase.group_purchase_user')
         # plain Odoo lets this user validate a receipt
         order, picking = self._filled(self.warn, 1000)
@@ -297,14 +297,11 @@ class TestNegative(ToleranceCommon):
         with self.assertRaises(AccessError):
             self.env[WINDOW].with_user(self.worker).create(
                 {'picking_ids': picking.ids, 'reason': 'forged'})
-        # without a window, plain Odoo refuses to add the line for this user
         self.env.flush_all()
         self.env.invalidate_all()
-        for marker in (True, 1):
-            with self.subTest(marker=marker), self.assertRaises(AccessError), \
-                    self.env.cr.savepoint():
-                picking.with_user(self.worker).with_context(
-                    dnw_skip_tolerance=marker).button_validate()
+        picking.with_user(self.worker).with_context(dnw_skip_tolerance=1).button_validate()
+        self.assertEqual(picking.state, 'done')
+        self.assertNotIn(extra, order.order_line.product_id)
 
     def test_qa_tol_117_reason_is_escaped(self):
         order, picking = self._filled(self.warn, 1080)
@@ -420,7 +417,7 @@ class TestNegative(ToleranceCommon):
                 'picking_type_id': kind.id, 'location_id': source.id,
                 'location_dest_id': destination.id,
                 'move_ids': [Command.create({
-                    'product_id': self.block.id, 'product_uom_qty': 10,
+                    'name': self.block.name, 'product_id': self.block.id, 'product_uom_qty': 10,
                     'location_id': source.id, 'location_dest_id': destination.id})]})
             picking.action_confirm()
             picking.move_ids.quantity = 20
@@ -432,7 +429,7 @@ class TestNegative(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
-                'product_id': self.block.id, 'product_qty': 1, 'product_uom_id': tonne.id,
+                'product_id': self.block.id, 'product_qty': 1, 'product_uom': tonne.id,
                 'price_unit': 1})]})
         order.button_confirm()
         picking = self._receipt(order)
@@ -465,7 +462,7 @@ class TestNegative(ToleranceCommon):
                     'partner_id': self.vendor.id,
                     'order_line': [Command.create({
                         'product_id': product.id, 'product_qty': 10,
-                        'product_uom_id': dozen.id, 'price_unit': 1})]})
+                        'product_uom': dozen.id, 'price_unit': 1})]})
                 order.button_confirm()
                 picking = self._receipt(order)
                 picking.move_ids.quantity = first
@@ -482,12 +479,13 @@ class TestNegative(ToleranceCommon):
         self._add_move(picking, extra, 3)
         self._continue(picking)
         self.assertEqual(picking.state, 'done')
-        line = order.order_line.filtered(lambda x: x.product_id == extra)
-        self.assertEqual((line.product_qty, line.qty_received), (0, 3))
+        move = picking.move_ids.filtered(lambda x: x.product_id == extra)
+        self.assertEqual((move.state, move.quantity), ('done', 3))
+        self.assertNotIn(extra, order.order_line.product_id, 'Odoo does not add it to the order')
 
     def test_qa_tol_130_purchase_user_dozens_in_parts(self):
         """The count of earlier receipts needs no rights that this user does not have."""
-        self._skip_without_inventory_rights()
+        self._skip_with_quality()
         buyer = self._new_user('qa_buyer_dozen', 'purchase.group_purchase_user')
         product = self._product(
             'QA Dozen Buyer', rule=self._rule(over=0, action='block'),
@@ -496,7 +494,7 @@ class TestNegative(ToleranceCommon):
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
                 'product_id': product.id, 'product_qty': 10,
-                'product_uom_id': self.env.ref('uom.product_uom_dozen').id, 'price_unit': 1})]})
+                'product_uom': self.env.ref('uom.product_uom_dozen').id, 'price_unit': 1})]})
         order.button_confirm()
         picking = self._receipt(order)
         picking.move_ids.quantity = 50

@@ -28,9 +28,15 @@ class TestFlows(ToleranceCommon):
         self.assertEqual(self._validate(picking), 'done')
         store = self.env['stock.picking'].search(
             [('move_ids.move_orig_ids', 'in', picking.move_ids.ids)])
-        self.assertEqual(store.move_ids.product_uom_qty, 998)
-        store.move_ids.quantity = 998
-        self.assertEqual(self._validate(store), 'done')
+        # Odoo 17 makes the next step at confirmation and leaves it at the ordered quantity,
+        # so its own backorder question comes there. The rule does not touch it.
+        self.assertEqual(store.move_ids.product_uom_qty, 1000)
+        self.assertEqual(store.move_ids.quantity, 998)
+        self.assertEqual(self._validate(store), 'stock.backorder.confirmation')
+        self.assertEqual(self._validate(
+            store, skip_backorder=True, picking_ids_not_to_backorder=store.ids), 'done')
+        self.assertEqual(store.state, 'done')
+        self.assertNotIn('closed within tolerance', self._bodies(store))
 
     def test_tol_13_transit_vendor_location(self):
         transit = self.env['stock.location'].create(
@@ -50,7 +56,7 @@ class TestFlows(ToleranceCommon):
             'picking_type_id': self.warehouse.in_type_id.id, 'location_id': supplier.id,
             'location_dest_id': self.warehouse.lot_stock_id.id,
             'move_ids': [Command.create({
-                'product_id': self.product.id, 'product_uom_qty': 5,
+                'name': self.product.name, 'product_id': self.product.id, 'product_uom_qty': 5,
                 'location_id': supplier.id,
                 'location_dest_id': self.warehouse.lot_stock_id.id})]})
         picking.action_confirm()
@@ -77,6 +83,7 @@ class TestFlows(ToleranceCommon):
         component = self._product('DNW Component')
         self.env['mrp.bom'].create({
             'product_tmpl_id': self.product.product_tmpl_id.id, 'type': 'subcontract',
+            'product_uom_id': self.kg.id,
             'subcontractor_ids': [Command.link(self.vendor.id)],
             'bom_line_ids': [Command.create({'product_id': component.id, 'product_qty': 1})]})
         order = self._order((self.product, 1000))
@@ -128,9 +135,9 @@ class TestFlows(ToleranceCommon):
             'picking_type_id': self.warehouse.out_type_id.id, 'location_id': stock.id,
             'location_dest_id': customers.id, 'partner_id': self.customer.id,
             'move_ids': [Command.create({
-                'product_id': self.product.id, 'product_uom_qty': 1000,
+                'name': self.product.name, 'product_id': self.product.id, 'product_uom_qty': 1000,
                 'procure_method': 'make_to_order', 'location_id': stock.id,
-                'location_dest_id': customers.id, 'location_final_id': customers.id})]})
+                'location_dest_id': customers.id})]})
         delivery.action_confirm()
         order = self.env['purchase.order'].search([('partner_id', '=', self.vendor.id)])
         order.button_confirm()

@@ -84,7 +84,7 @@ class TestClosedMoves(ToleranceCommon):
         first = self._receipt(order)
         first.move_ids.quantity = 50
         first.move_ids.picked = True
-        first.with_user(self.worker).action_split_transfer()
+        self._split_receipt(first.with_user(self.worker))
         second = order.picking_ids - picking - first
         self.assertTrue(second)
         self.assertFalse(self._closed(first))
@@ -120,7 +120,7 @@ class TestClosedMoves(ToleranceCommon):
         _order, picking = self._entered(998)
         for user in (self._new_user('dnw_plain'), self.env['res.users'].create({
                 'name': 'dnw_portal', 'login': 'dnw_portal',
-                'group_ids': [Command.set(self.env.ref('base.group_portal').ids)]})):
+                'groups_id': [Command.set(self.env.ref('base.group_portal').ids)]})):
             with self.subTest(user.login), self.assertRaises(AccessError):
                 self._closed(picking, user)
 

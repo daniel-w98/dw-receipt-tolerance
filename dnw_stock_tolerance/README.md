@@ -1,6 +1,6 @@
 # Stock Tolerance Rules
 
-Rules for how much more or less than ordered is accepted. Odoo 19, Community and Enterprise.
+Rules for how much more or less than ordered is accepted. Odoo 17, Community and Enterprise.
 
 This is the base module. It does not change any transfer by itself. To check receipts, install
 [Receipt Tolerance](../dnw_purchase_tolerance), which installs this module too.
@@ -41,7 +41,7 @@ README of Receipt Tolerance.
 
 Each user sees rules of their companies and rules without a company.
 
-**Pass tolerance limits** is found on the user under Supply Chain, **Tolerance Limits**.
+**Pass tolerance limits** is found on the user under Inventory, **Tolerance Limits**.
 Inventory administrators have it by default.
 
 ## Technical notes

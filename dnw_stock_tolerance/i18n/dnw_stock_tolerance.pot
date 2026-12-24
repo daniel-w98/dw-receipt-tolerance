@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:38+0000\n"
-"PO-Revision-Date: 2026-12-24 12:38+0000\n"
+"POT-Creation-Date: 2026-12-24 17:38+0000\n"
+"PO-Revision-Date: 2026-12-24 17:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,6 +18,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/wizard/dnw_stock_tolerance_warning.py:0
+#, python-format
 msgid ""
 "%(product)s: not on the purchase order, this receipt brings %(total)s "
 "%(unit)s."
@@ -26,6 +27,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/wizard/dnw_stock_tolerance_warning.py:0
+#, python-format
 msgid ""
 "%(product)s: ordered %(ordered)s %(unit)s, allowed up to %(allowed)s "
 "%(unit)s, this receipt brings the total to %(total)s %(unit)s."
@@ -34,6 +36,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/models/stock_move.py:0
+#, python-format
 msgid ""
 "%(product)s: the total would be %(total)s %(unit)s, but only %(allowed)s "
 "%(unit)s is allowed. Reduce the quantity, or ask someone with the permission"
@@ -43,6 +46,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/models/stock_move.py:0
+#, python-format
 msgid ""
 "%(product)s: this product is not on the purchase order. Remove it from the "
 "receipt, or ask someone with the permission 'Pass tolerance limits'."
@@ -51,6 +55,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/models/stock_move.py:0
+#, python-format
 msgid "%(user)s accepted %(receipt)s outside the limits. Reason: %(reason)s"
 msgstr ""
 
@@ -147,8 +152,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance__display_name
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance_warning__display_name
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance_warning_line__display_name
-#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_move__display_name
-#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_picking__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -166,8 +169,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance__id
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance_warning__id
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance_warning_line__id
-#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_move__id
-#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -203,6 +204,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/wizard/dnw_stock_tolerance_warning.py:0
+#, python-format
 msgid "Only the reason of this window can be changed."
 msgstr ""
 
@@ -214,7 +216,13 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/models/stock_picking.py:0
+#, python-format
 msgid "Outside the limits"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
+msgid "Over %"
 msgstr ""
 
 #. module: dnw_stock_tolerance
@@ -230,6 +238,7 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/wizard/dnw_stock_tolerance_warning.py:0
+#, python-format
 msgid "Please give a reason."
 msgstr ""
 
@@ -254,7 +263,7 @@ msgid "Stock Move"
 msgstr ""
 
 #. module: dnw_stock_tolerance
-#: model:res.groups.privilege,name:dnw_stock_tolerance.dnw_privilege_tolerance
+#: model:ir.module.category,name:dnw_stock_tolerance.dnw_category_tolerance
 msgid "Tolerance Limits"
 msgstr ""
 
@@ -290,6 +299,11 @@ msgid "Transfer"
 msgstr ""
 
 #. module: dnw_stock_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
+msgid "Under %"
+msgstr ""
+
+#. module: dnw_stock_tolerance
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance_warning_line__unordered
 msgid "Unordered"
 msgstr ""
@@ -312,14 +326,4 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #: model:ir.model.fields,help:dnw_stock_tolerance.field_dnw_stock_tolerance__action
 msgid "What happens above the allowed quantity."
-msgstr ""
-
-#. module: dnw_stock_tolerance
-#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
-msgid "Over %"
-msgstr ""
-
-#. module: dnw_stock_tolerance
-#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
-msgid "Under %"
 msgstr ""

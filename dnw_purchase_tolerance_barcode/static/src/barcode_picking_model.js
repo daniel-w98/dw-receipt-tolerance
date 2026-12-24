@@ -1,3 +1,5 @@
+/** @odoo-module **/
+
 import { BackorderDialog } from "@stock_barcode/components/backorder_dialog";
 import BarcodePickingModel from "@stock_barcode/models/barcode_picking_model";
 

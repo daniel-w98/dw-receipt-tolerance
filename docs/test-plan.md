@@ -5,13 +5,13 @@ Quality assurance for `dnw_stock_tolerance` and `dnw_purchase_tolerance`.
 ## Scope
 
 In: requirements TOL-01 to TOL-18, access rights, speed with 200 lines, install and uninstall.
-Out: deliveries, vendor bills, Odoo 18.
+Out: deliveries, vendor bills.
 
 ## Environments
 
 | Name | What it is |
 |---|---|
-| Community test | Odoo 19 Community with Sales, Purchase, Inventory, Dropship, Manufacturing, Subcontracting, Batch, POS, Product Expiry |
+| Community test | Odoo 17 Community with Sales, Purchase, Inventory, Dropship, Manufacturing, Subcontracting, Batch, POS, Product Expiry |
 | Enterprise test | The same plus Accounting, Barcode, Quality |
 | Clean | Empty database, only what the modules depend on, once with Community and once with Enterprise addons |
 | Screens | Demo databases, one Community and one Enterprise, in a desktop browser |
@@ -47,7 +47,7 @@ Tests of an app that is not installed are skipped.
 | QA-TOL-10 | TOL-05 | edge | Only picked quantities count | Unpicked not counted, not lost | auto |
 | QA-TOL-11 | TOL-05 | negative | Second line of the same product added by hand | Counted, blocked | auto |
 | QA-TOL-12 | TOL-05 | edge | Returned quantity lowers the total | Total is net | auto |
-| QA-TOL-13 | TOL-06 | positive | 998 and 995 of 1,000; operation type Always; Split button | Closed / as Odoo | auto |
+| QA-TOL-13 | TOL-06 | positive | 998 and 995 of 1,000; operation type Always; split receipt | Closed / as Odoo | auto |
 | QA-TOL-14 | TOL-06 | negative | 994.9 of 1,000; under 0; second short line | Backorder question | auto |
 | QA-TOL-15 | TOL-07 | edge | Exactly on the limit, just above, rounding down | 1,050 passes, 1,050.5 does not | auto |
 | QA-TOL-16 | TOL-07 | edge | Part receipts and two open transfers added together | Total checked | auto |
@@ -102,7 +102,7 @@ Tests of an app that is not installed are skipped.
 | QA-TOL-126 | TOL-06 | edge | Barcode context with no backorder | Closed | auto |
 | QA-TOL-127 | TOL-08 | edge | Quality check after a warning | Both, reason asked once | auto |
 | QA-TOL-128 | TOL-05, TOL-07 | edge | Order in dozens, product in units, received in two parts (50 + 70, 100 + 20) | Exactly the total: no window, no block, no closing note | auto |
-| QA-TOL-129 | TOL-11 | positive | Warehouse user accepts an excess and an unordered product | Line added to the order, ordered 0 | auto |
+| QA-TOL-129 | TOL-11 | positive | Warehouse user accepts an excess and an unordered product | Received. Not added to the order, named in the notes | auto |
 | QA-TOL-130 | TOL-07, TOL-08 | positive | Purchase user without Inventory receives dozens in two parts | Both accepted, no access error | auto (database without Sales) |
 | QA-TOL-40 | TOL-10 | edge | Two receipts of one line validated together, both short | One note on each receipt, naming both | script |
 | QA-TOL-41 | TOL-08, TOL-10 | edge | Warn or block with a split receipt; batch of two receipts with two lines each | Right totals, one note per document | script |

@@ -30,7 +30,7 @@ class TestReceiptExcess(ToleranceCommon):
         self.assertEqual(self._validate(picking), WINDOW)
 
     def test_tol_07_limit_rounded_down(self):
-        self.env.ref('uom.decimal_product_uom').digits = 0
+        self.kg.rounding = 1
         product = self._product(rule=self._rule(over=0.05, action='block'))
         order, picking = self._filled(product, 1001)
         with self.assertRaises(UserError):
@@ -116,7 +116,7 @@ class TestReceiptExcess(ToleranceCommon):
         order, picking = self._filled(self.block, 1000)
         picking.move_ids.picked = True
         picking.move_ids.quantity = 600
-        picking.action_split_transfer()
+        self._split_receipt(picking)
         both = order.picking_ids
         self.assertEqual(len(both), 2)
         for move, quantity in zip(both.move_ids.sorted('id'), (600, 460)):
@@ -199,12 +199,13 @@ class TestReceiptExcess(ToleranceCommon):
         self._add_move(picking, extra, 3)
         self.company.dnw_unordered_receipt_action = 'allow'
         self.assertEqual(self._validate(picking, self.buyer), 'done')
-        # Odoo added the product to the order with ordered quantity 0
         self.company.dnw_unordered_receipt_action = 'block'
         wizard = self.env['stock.return.picking'].with_context(
             active_id=picking.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.filtered(lambda r: r.product_id == item).quantity = 1
-        returned = wizard._create_return()
+        # Odoo 17 proposes to return everything, so only one piece of the item is kept
+        for line in wizard.product_return_moves:
+            line.quantity = 1 if line.product_id == item else 0
+        returned = self.env['stock.picking'].browse(wizard._create_returns()[0])
         returned.move_ids.quantity = 1
         self.assertEqual(self._validate(returned), 'done', 'returns are not checked')
         again = self._order((item, 10))

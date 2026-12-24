@@ -6,9 +6,9 @@
         <field name="arch" type="xml">
             <form>
                 <field name="line_ids">
-                    <list>
+                    <tree>
                         <field name="description"/>
-                    </list>
+                    </tree>
                 </field>
                 <group>
                     <field name="reason" required="1"/>

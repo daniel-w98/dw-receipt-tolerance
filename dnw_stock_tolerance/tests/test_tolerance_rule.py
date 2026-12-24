@@ -18,7 +18,7 @@ class TestToleranceRule(TransactionCase):
         """An internal user with one Inventory group only."""
         return self.env['res.users'].create({
             'name': login, 'login': login,
-            'group_ids': [Command.set([self.env.ref('base.group_user').id, self.env.ref(group).id])],
+            'groups_id': [Command.set([self.env.ref('base.group_user').id, self.env.ref(group).id])],
         })
 
     def test_tol_02_defaults_and_form(self):

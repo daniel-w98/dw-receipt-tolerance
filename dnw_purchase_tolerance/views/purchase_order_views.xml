@@ -5,7 +5,7 @@
         <field name="model">purchase.order</field>
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="before">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="before">
                 <field name="dnw_tolerance_over" string="Over %" optional="hide"/>
                 <field name="dnw_tolerance_under" string="Under %" optional="hide"/>
             </xpath>

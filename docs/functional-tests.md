@@ -5,7 +5,7 @@ These tests show that the module does its job. Follow the steps in order. Use a 
 ## Before you start
 
 1. Install the Inventory and Purchase apps. Then, in **Apps**, remove the **Apps** filter from the search box, search "Tolerance" and install **Receipt Tolerance** (`dnw_purchase_tolerance`, it installs `dnw_stock_tolerance` too).
-2. **Inventory > Configuration > Settings**, tick **Units of Measure & Packagings**, then **Save**.
+2. **Inventory > Configuration > Settings**, tick **Units of Measure**, then **Save**.
 3. **Settings > Users & Companies > Users**: create the user **Warehouse Worker** with Inventory = **User** and no Purchase right. Do not give **Tolerance Limits**. Set a password of your own.
 4. "You" below means the administrator, who has the permission **Pass tolerance limits**.
 5. **Purchase > Configuration > Receipt Tolerances > New**: create these rules.
@@ -16,7 +16,7 @@ These tests show that the module does its job. Follow the steps in order. Use a 
 | Steel block | 5 | 0.5 | Block |
 | Loose | 20 | 10 | Allow |
 
-**Make a product:** **Purchase > Products > Products > New**. Product type **Goods**, unit **kg**. Choose the rule in **Receipt Tolerance** on the **Purchase** tab when a test asks for it. Use a new product in each test.
+**Make a product:** **Purchase > Products > Products > New**. Product type **Storable Product**, unit **kg**. Choose the rule in **Receipt Tolerance** on the **Purchase** tab when a test asks for it. Use a new product in each test.
 
 **Make an order:** **Purchase > Orders > Purchase Orders > New**. Choose vendor **Test Vendor**, add the product and quantity, **Confirm Order**. Create "Test Vendor" the first time.
 
@@ -70,7 +70,7 @@ Requirements: TOL-05, TOL-07
 
 ### FT-TOL-08 The most specific rule wins
 Requirements: TOL-03
-- Setup: **Settings > Purchase**, set **Default Receipt Tolerance** = Loose, Save. On Test Vendor set **Receipt Tolerance** = Steel block. Create category "Steel" (**Purchase > Configuration > Products > Categories**) with Steel warn. Create product P1 with rule Loose in category Steel, P2 without rule in category Steel, P3 without rule and without that category. Create a second vendor without a rule and product P4 without rule.
+- Setup: **Settings > Purchase**, set **Default Receipt Tolerance** = Loose, Save. On Test Vendor set **Receipt Tolerance** = Steel block. Create category "Steel" (**Purchase > Configuration > Product Categories**) with Steel warn. Create product P1 with rule Loose in category Steel, P2 without rule in category Steel, P3 without rule and without that category. Create a second vendor without a rule and product P4 without rule.
 - Steps: order 100 of P1, P2, P3 from Test Vendor, and 100 of P4 from the second vendor. Confirm and show the two tolerance columns.
 - Expected: P1 shows 20 / 10 (product). P2 shows 5 / 0.5 (category). P3 shows 5 / 0.5 (vendor, Block). P4 shows 20 / 10 (company).
 - Afterwards: clear the company default and the vendor rule.
@@ -92,7 +92,7 @@ Requirements: TOL-05, TOL-09
 Requirements: TOL-11
 - Setup: **Settings > Purchase**, **Unordered Products** = Block, Save.
 - Steps: order 10 of "Ordered item". As Warehouse Worker, on its receipt add a line "Extra item", quantity 3, validate. Then set the setting to Warn and validate again, giving a reason.
-- Expected: Block gives an error that "Extra item" is not on the purchase order. (With Allow, Odoo itself refuses this receipt for a user without Purchase rights.) Warn shows the window, and after Continue the receipt is Done. Nothing changes on the ordered product.
+- Expected: Block gives an error that "Extra item" is not on the purchase order. Warn shows the window, and after Continue the receipt is Done. Nothing changes on the ordered product.
 - Afterwards: set it back to Allow.
 
 ### FT-TOL-12 One receipt, two results
@@ -103,7 +103,7 @@ Requirements: TOL-06
 
 ### FT-TOL-13 A waiting customer delivery is told
 Requirements: TOL-15
-- Setup: install Sales. In **Inventory > Configuration > Settings** tick **Replenish on Order (MTO)**. Product "Sheet K" with rule Steel warn, routes **Buy** and **Replenish on Order (MTO)** on the Inventory tab, and Test Vendor on the Purchase tab.
+- Setup: install Sales. Use the archived route **Replenish on Order (MTO)**: turn on Multi-Step Routes in **Inventory > Configuration > Settings**, open **Inventory > Configuration > Routes**, filter on Archived, and unarchive it. Product "Sheet K" with rule Steel warn, routes **Buy** and **Replenish on Order (MTO)** on the Inventory tab, and Test Vendor on the Purchase tab.
 - Steps: **Sales**, new quotation for 1,000 of Sheet K, **Confirm**. Open the purchase order Odoo made, **Confirm Order**. Receive 998.
 - Expected: the sales delivery has a note that 2 kg were closed short. The delivery is not changed by the module.
 

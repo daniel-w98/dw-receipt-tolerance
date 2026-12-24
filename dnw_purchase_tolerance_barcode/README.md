@@ -1,7 +1,7 @@
 # Receipt Tolerance Barcode
 
 A bridge between [Receipt Tolerance](../dnw_purchase_tolerance/README.md) and the Barcode app of
-Odoo 19. **Barcode is part of Odoo Enterprise.** Without it this module cannot be installed, and
+Odoo 17. **Barcode is part of Odoo Enterprise.** Without it this module cannot be installed, and
 Receipt Tolerance works as before.
 
 Without this module the Barcode screen announces a backorder for a line that is short within
@@ -44,7 +44,7 @@ odoo-bin -d TEST_DATABASE -i dnw_purchase_tolerance_barcode \
   --test-tags /dnw_purchase_tolerance_barcode --stop-after-init
 ```
 
-The screen part has Odoo unit tests (Hoot). Open `/web/tests?filter=dnw_purchase_tolerance_barcode`
+The screen part has Odoo unit tests (QUnit). Open `/web/tests?filter=dnw_purchase_tolerance_barcode`
 on a test database with the module installed.
 
 ## Support and licence

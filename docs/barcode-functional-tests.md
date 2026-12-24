@@ -1,12 +1,12 @@
 # Receipt tolerance in Barcode: functional tests
 
-Odoo 19 Enterprise, test database only. These are steps to run, not results.
+Odoo 17 Enterprise, test database only. These are steps to run, not results.
 
 ## Before you start
 
 1. Do "Before you start" in `functional-tests.md` (Test Vendor, Warehouse Worker, rule **Steel warn**: over 5, under 0.5, Warn).
 2. Install **Barcode**. Check in **Apps** that **Receipt Tolerance Barcode** is installed; if not, install it.
-3. Make products A and B (Goods, tracked by quantity, unit kg, **Receipt Tolerance** = Steel warn) unless a test says otherwise. Use new products in each test.
+3. Make products A and B (Product Type **Storable Product**, unit kg, **Receipt Tolerance** = Steel warn) unless a test says otherwise. Use new products in each test.
 4. Order: **Purchase > Orders > Purchase Orders > New**, 1,000 of each product, **Confirm Order**.
 5. Receive: **Barcode > Operations > Receipts**, open the receipt, tap the pencil on a line, type the quantity, save, then **Validate**.
 6. Operation type: **Inventory > Configuration > Operations Types > Receipts**, **Create Backorder** = Ask.
