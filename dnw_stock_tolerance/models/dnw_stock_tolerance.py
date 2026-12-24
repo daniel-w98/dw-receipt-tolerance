@@ -22,9 +22,9 @@ class DnwStockTolerance(models.Model):
         required=True, default='warn',
         help='What happens above the allowed quantity.')
 
-    _over_positive = models.Constraint(
-        'CHECK (over_percent >= 0)',
-        'Allowed Over (%) must be 0 or more.')
-    _under_range = models.Constraint(
-        'CHECK (under_percent >= 0 AND under_percent <= 100)',
-        'Allowed Under (%) must be between 0 and 100.')
+    _sql_constraints = [
+        ('over_positive', 'CHECK (over_percent >= 0)',
+         'Allowed Over (%) must be 0 or more.'),
+        ('under_range', 'CHECK (under_percent >= 0 AND under_percent <= 100)',
+         'Allowed Under (%) must be between 0 and 100.'),
+    ]

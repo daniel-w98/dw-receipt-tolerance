@@ -78,7 +78,7 @@ class TestReceiptClose(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [(0, 0, {
-                'product_id': product.id, 'product_qty': 100, 'product_uom_id': dozen.id,
+                'product_id': product.id, 'product_qty': 100, 'product_uom': dozen.id,
                 'price_unit': 1})]})
         order.button_confirm()
         picking = self._receipt(order)
@@ -153,3 +153,17 @@ class TestReceiptClose(ToleranceCommon):
         self.assertEqual(result, 'stock.backorder.confirmation')
         other, picking, result = self._receive(1080, product)
         self.assertEqual(result, 'dnw.stock.tolerance.warning', 'the excess check still applies')
+
+    def test_user_without_email_address(self):
+        """Odoo refuses messages of a user without an address. Ours must not stop a receipt."""
+        self.worker.email = False
+        order = self._order((self._product(rule=self._rule()), 1000))
+        picking = self._receipt(order)
+        self._fill(picking, 996)
+        self.assertEqual(self._validate(picking), 'done')
+        self.assertIn('closed within tolerance', self._bodies(order))
+        order = self._order((self._product(rule=self._rule()), 1000))
+        picking = self._receipt(order)
+        self._fill(picking, 1100)
+        self._continue(picking)
+        self.assertEqual(picking.state, 'done')

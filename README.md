@@ -1,4 +1,4 @@
-# Receipt Tolerance for Odoo 19
+# Receipt Tolerance for Odoo 18
 
 Set once how much difference is acceptable on a purchase receipt. Small shortages close without a backorder. Too much asks for a reason or is blocked. Free and open source, for Community and Enterprise.
 
@@ -23,9 +23,11 @@ Set once how much difference is acceptable on a purchase receipt. Small shortage
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `18.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Receipt Tolerance** and press **Activate**.
+
+Other Odoo versions are in the branches `17.0` and `19.0`.
 
 Try new modules on a copy of your database first. The [user guide](docs/user-guide.md) shows the setup and daily use. Known limits are in the README of each module.
 
@@ -36,7 +38,7 @@ Automatic tests on Community, on Enterprise and on an empty database, and tests 
 | | Requirements | Test plan | Test report |
 |---|---|---|---|
 | Receipt Tolerance | [Read](docs/requirements.md) | [Read](docs/test-plan.md) | [Read](docs/test-report.md) |
-| Barcode | [Read](docs/barcode-requirements.md) | [Read](docs/barcode-test-report.md) | [Read](docs/barcode-test-report.md) |
+| Barcode | [Read](docs/barcode-requirements.md) | [Read](docs/barcode-functional-tests.md) | [Read](docs/barcode-test-report.md) |
 
 [How we work](docs/TEAM.md) explains the four roles behind each module.
 

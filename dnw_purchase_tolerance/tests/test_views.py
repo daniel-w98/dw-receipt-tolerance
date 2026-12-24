@@ -60,7 +60,7 @@ class TestViews(ToleranceCommon):
         order = self._order((product, 1000))
         picking = self._receipt(order)
         with Form(picking.with_user(self.worker)) as form:
-            with form.move_ids.new() as move:
+            with form.move_ids_without_package.new() as move:
                 move.product_id = product
                 move.quantity = 500
         with self.assertRaisesRegex(UserError, '1,500.00 kg, but only 1,050.00 kg'):

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:38+0000\n"
-"PO-Revision-Date: 2026-12-24 12:38+0000\n"
+"POT-Creation-Date: 2026-12-24 17:38+0000\n"
+"PO-Revision-Date: 2026-12-24 17:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -77,34 +77,8 @@ msgid "Default Receipt Tolerance"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_partner__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_move__display_name
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_picking__display_name
-msgid "Display Name"
-msgstr ""
-
-#. module: dnw_purchase_tolerance
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_set
 msgid "Has Tolerance"
-msgstr ""
-
-#. module: dnw_purchase_tolerance
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_partner__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_move__id
-#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_picking__id
-msgid "ID"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
@@ -144,11 +118,6 @@ msgid "Purchase Order Line"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
-#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_product_template_view_form
-msgid "Receiving"
-msgstr ""
-
-#. module: dnw_purchase_tolerance
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__dnw_receipt_tolerance_id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_product__dnw_receipt_tolerance_id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__dnw_receipt_tolerance_id
@@ -162,6 +131,11 @@ msgstr ""
 #: model:ir.actions.act_window,name:dnw_purchase_tolerance.dnw_receipt_tolerance_action
 #: model:ir.ui.menu,name:dnw_purchase_tolerance.dnw_receipt_tolerance_menu
 msgid "Receipt Tolerances"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_product_template_view_form
+msgid "Receiving"
 msgstr ""
 
 #. module: dnw_purchase_tolerance

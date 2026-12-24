@@ -64,7 +64,7 @@ class TestFixes(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
-                'product_id': product.id, 'product_qty': 10, 'product_uom_id': dozen.id,
+                'product_id': product.id, 'product_qty': 10, 'product_uom': dozen.id,
                 'price_unit': 1})]})
         order.button_confirm()
         line = order.order_line
@@ -96,7 +96,7 @@ class TestFixes(ToleranceCommon):
                         'partner_id': self.vendor.id,
                         'order_line': [Command.create({
                             'product_id': product.id, 'product_qty': ordered,
-                            'product_uom_id': order_uom.id, 'price_unit': 1})]})
+                            'product_uom': order_uom.id, 'price_unit': 1})]})
                     order.button_confirm()
                     picking = self._receipt(order)
                     move = picking.move_ids
@@ -137,20 +137,22 @@ class TestFixes(ToleranceCommon):
         warning.reason = 'for the other receipt'
         self.assertEqual(self._validate(picking, dnw_skip_tolerance=warning.id), WINDOW)
 
-    def test_tol_11_rights_only_for_listed_products(self):
+    def test_tol_11_product_added_after_the_window(self):
         listed, later = self._product('DNW Listed'), self._product('DNW Later')
         self.company.dnw_unordered_receipt_action = 'warn'
         order, picking = self._filled(self.warn, 10, ordered=10)
         self._add_move(picking, listed, 3)
         warning = self._open_warning(picking)
         warning.reason = 'sample'
-        # added after the window was made: plain Odoo rights apply to it
         self._add_move(picking, later, 1)
-        with self.assertRaises(AccessError):
-            warning.action_continue()
+        warning.action_continue()
+        self.assertEqual(picking.state, 'done')
+        self.assertEqual(order.order_line.product_id, self.warn)
+        self.assertIn('DNW Listed', self._bodies(order))
+        self.assertIn('DNW Later', self._bodies(order), 'the history names it too')
 
     def test_tol_08_purchase_user_without_inventory(self):
-        self._skip_without_inventory_rights()
+        self._skip_with_quality()
         buyer = self._new_user('dnw_buyer_only', 'purchase.group_purchase_user')
         order, picking = self._filled(self.warn, 1080)
         self._continue(picking, buyer)

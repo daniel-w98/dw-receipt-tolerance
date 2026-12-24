@@ -25,7 +25,8 @@ class ToleranceCommon(TransactionCase):
         """An internal user with exactly these groups."""
         ids = [cls.env.ref(group).id for group in ('base.group_user', *groups)]
         return cls.env['res.users'].create(
-            {'name': login, 'login': login, 'group_ids': [Command.set(ids)]})
+            # Odoo itself posts a message about a backorder and needs an address for it
+            {'name': login, 'login': login, 'email': f'{login}@example.com', 'groups_id': [Command.set(ids)]})
 
     @classmethod
     def _rule(cls, over=5, under=0.5, action='warn', **values):
@@ -42,11 +43,11 @@ class ToleranceCommon(TransactionCase):
             product.dnw_receipt_tolerance_id = rule
         return product
 
-    def _skip_without_inventory_rights(self):
-        """With Sales installed, plain Odoo refuses any receipt of a user without Inventory
-        rights (it reads the sales orders), so there is nothing of ours to test then."""
-        if 'sale_ids' in self.env['stock.reference']._fields:
-            self.skipTest('plain Odoo refuses this user when sale_stock is installed')
+    def _skip_with_quality(self):
+        """With Quality installed, plain Odoo refuses any receipt of a user without Inventory
+        rights (it reads the quality checks), so there is nothing of ours to test then."""
+        if 'quality.check' in self.env:
+            self.skipTest('plain Odoo refuses this user when Quality is installed')
 
     def _order(self, *lines, vendor=None, **values):
         """A confirmed purchase order for (product, quantity) pairs."""
@@ -70,7 +71,8 @@ class ToleranceCommon(TransactionCase):
     def _add_move(self, picking, product, quantity):
         """A line added to the receipt by hand, without a link to the order."""
         move = self.env['stock.move'].create({
-            'product_id': product.id, 'product_uom_qty': 0, 'product_uom': product.uom_id.id,
+            'name': product.name, 'product_id': product.id, 'product_uom_qty': 0,
+            'product_uom': product.uom_id.id,
             'picking_id': picking.id, 'company_id': picking.company_id.id,
             'location_id': picking.location_id.id,
             'location_dest_id': picking.location_dest_id.id})

@@ -1,7 +1,7 @@
 # Receipt Tolerance Barcode
 
 A bridge between [Receipt Tolerance](../dnw_purchase_tolerance/README.md) and the Barcode app of
-Odoo 19. **Barcode is part of Odoo Enterprise.** Without it this module cannot be installed, and
+Odoo 18. **Barcode is part of Odoo Enterprise.** Without it this module cannot be installed, and
 Receipt Tolerance works as before.
 
 Without this module the Barcode screen announces a backorder for a line that is short within
@@ -34,7 +34,9 @@ install **Receipt Tolerance Barcode** from **Apps**.
   without asking.
 - After **Stay on transfer** and then a page reload or a closed tab, Barcode shows 900 of 1,000 as
   900 of 900. **Validate** then makes the backorder without asking. Odoo does the same with saved
-  quantities. Leaving with the Back arrow is not affected.
+  quantities.
+- After leaving the screen and coming back, Odoo 18 shows 998 of 998 and 900 of 900. **Validate**
+  closes the first line without a message and makes the backorder of the second without asking.
 - Tested in a desktop browser only, without a scanner or a phone.
 
 ## Tests

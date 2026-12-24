@@ -53,8 +53,8 @@ class StockMove(models.Model):
                     "%(unit)s is allowed. Reduce the quantity, or ask someone with the permission "
                     "'Pass tolerance limits'.",
                     product=product, unit=unit,
-                    total=formatLang(self.env, vals['total'], dp='Product Unit'),
-                    allowed=formatLang(self.env, vals['allowed'], dp='Product Unit'))
+                    total=formatLang(self.env, vals['total'], dp='Product Unit of Measure'),
+                    allowed=formatLang(self.env, vals['allowed'], dp='Product Unit of Measure'))
             if several:
                 message = f"{', '.join(problem['pickings'].mapped('name'))} - {message}"
             messages.append(message)

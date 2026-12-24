@@ -50,7 +50,7 @@ class TestFlows(ToleranceCommon):
             'picking_type_id': self.warehouse.in_type_id.id, 'location_id': supplier.id,
             'location_dest_id': self.warehouse.lot_stock_id.id,
             'move_ids': [Command.create({
-                'product_id': self.product.id, 'product_uom_qty': 5,
+                'name': 'Sample', 'product_id': self.product.id, 'product_uom_qty': 5,
                 'location_id': supplier.id,
                 'location_dest_id': self.warehouse.lot_stock_id.id})]})
         picking.action_confirm()
@@ -77,6 +77,7 @@ class TestFlows(ToleranceCommon):
         component = self._product('DNW Component')
         self.env['mrp.bom'].create({
             'product_tmpl_id': self.product.product_tmpl_id.id, 'type': 'subcontract',
+            'product_uom_id': self.kg.id,
             'subcontractor_ids': [Command.link(self.vendor.id)],
             'bom_line_ids': [Command.create({'product_id': component.id, 'product_qty': 1})]})
         order = self._order((self.product, 1000))
@@ -128,7 +129,7 @@ class TestFlows(ToleranceCommon):
             'picking_type_id': self.warehouse.out_type_id.id, 'location_id': stock.id,
             'location_dest_id': customers.id, 'partner_id': self.customer.id,
             'move_ids': [Command.create({
-                'product_id': self.product.id, 'product_uom_qty': 1000,
+                'name': 'Delivery', 'product_id': self.product.id, 'product_uom_qty': 1000,
                 'procure_method': 'make_to_order', 'location_id': stock.id,
                 'location_dest_id': customers.id, 'location_final_id': customers.id})]})
         delivery.action_confirm()

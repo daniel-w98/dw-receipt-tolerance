@@ -30,7 +30,7 @@ class TestReceiptExcess(ToleranceCommon):
         self.assertEqual(self._validate(picking), WINDOW)
 
     def test_tol_07_limit_rounded_down(self):
-        self.env.ref('uom.decimal_product_uom').digits = 0
+        self.kg.rounding = 1
         product = self._product(rule=self._rule(over=0.05, action='block'))
         order, picking = self._filled(product, 1001)
         with self.assertRaises(UserError):

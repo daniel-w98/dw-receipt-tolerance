@@ -120,7 +120,7 @@ class TestClosedMoves(ToleranceCommon):
         _order, picking = self._entered(998)
         for user in (self._new_user('dnw_plain'), self.env['res.users'].create({
                 'name': 'dnw_portal', 'login': 'dnw_portal',
-                'group_ids': [Command.set(self.env.ref('base.group_portal').ids)]})):
+                'groups_id': [Command.set(self.env.ref('base.group_portal').ids)]})):
             with self.subTest(user.login), self.assertRaises(AccessError):
                 self._closed(picking, user)
 

@@ -1,6 +1,6 @@
 {
     'name': 'Receipt Tolerance',
-    'version': '19.0.1.0.0',
+    'version': '18.0.1.0.0',
     'category': 'Supply Chain/Purchase',
     'summary': 'Close small shortages, warn or block when a receipt brings too much',
     'description': """

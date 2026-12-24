@@ -1,6 +1,6 @@
 # Receipt tolerance in Barcode: functional tests
 
-Odoo 19 Enterprise, test database only. These are steps to run, not results.
+Odoo 18 Enterprise, test database only. These are steps to run, not results.
 
 ## Before you start
 
@@ -56,12 +56,12 @@ Requirements: BAR-07
 ### FT-BAR-09 Leave the screen and come back
 Requirements: BAR-02
 - Steps: receive A 998, leave with the back arrow, open the receipt again, **Validate**.
-- Expected: two lines show (998 and 2). No window. Done with 998, no backorder, message names A.
+- Expected: Odoo 18 shows 998 of 998. No window and no message. Done with 998, no backorder.
 
 ### FT-BAR-10 Batch of two receipts
 Requirements: BAR-08
 - Setup: turn on **Batch Transfers** in **Inventory > Configuration > Settings**. Turning it off again does not uninstall the app. Order A, confirm; order B, confirm. In **Inventory > Operations > Receipts** select both, **Actions > Add to batch**, confirm the batch.
-- Steps: **Barcode > Batch Transfers**, receive A 998, B 900, **Validate**, **Validate**.
+- Steps: **Barcode > Operations > Receipts**, tab **Batches**, receive A 998, B 900, **Validate**, **Validate**.
 - Expected: the window lists only B. One backorder for B 100. A closed, message names A.
 
 ### FT-BAR-11 Operation type Always

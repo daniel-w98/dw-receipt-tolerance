@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="dnw_privilege_tolerance" model="res.groups.privilege">
+    <record id="dnw_category_tolerance" model="ir.module.category">
         <field name="name">Tolerance Limits</field>
-        <field name="category_id" ref="base.module_category_supply_chain"/>
+        <field name="parent_id" ref="base.module_category_inventory"/>
     </record>
 
     <record id="dnw_group_pass_tolerance" model="res.groups">
         <field name="name">Pass tolerance limits</field>
-        <field name="privilege_id" ref="dnw_privilege_tolerance"/>
+        <field name="category_id" ref="dnw_category_tolerance"/>
     </record>
 
     <record id="stock.group_stock_manager" model="res.groups">
