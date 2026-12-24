@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.dnw.receipt.tolerance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='purchase']" position="inside">
+                <block title="Receipt Tolerance" name="dnw_receipt_tolerance">
+                    <setting id="dnw_default_receipt_tolerance" company_dependent="1"
+                             help="Used when the product, category and vendor have no rule. Small shortages then close without a backorder: a waiting delivery stays short, and a reordering rule may buy the rest again.">
+                        <field name="dnw_receipt_tolerance_id"
+                               domain="[('company_id', 'in', [False, company_id])]"/>
+                    </setting>
+                    <setting id="dnw_unordered_products" company_dependent="1"
+                             help="What happens when a receipt has a product that is not on the purchase order.">
+                        <field name="dnw_unordered_receipt_action"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

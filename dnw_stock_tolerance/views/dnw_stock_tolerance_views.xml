@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_stock_tolerance_view_list" model="ir.ui.view">
+        <field name="name">dnw.stock.tolerance.list</field>
+        <field name="model">dnw.stock.tolerance</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="over_percent" string="Over %"/>
+                <field name="under_percent" string="Under %"/>
+                <field name="action"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"
+                       options="{'no_create': True}" placeholder="All companies"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dnw_stock_tolerance_view_search" model="ir.ui.view">
+        <field name="name">dnw.stock.tolerance.search</field>
+        <field name="model">dnw.stock.tolerance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="dnw_stock_tolerance_action" model="ir.actions.act_window">
+        <field name="name">Tolerance Rules</field>
+        <field name="res_model">dnw.stock.tolerance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="dnw_stock_tolerance_menu" name="Tolerance Rules"
+              parent="stock.menu_stock_config_settings" action="dnw_stock_tolerance_action"
+              sequence="90"/>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_stock_tolerance_warning_view_form" model="ir.ui.view">
+        <field name="name">dnw.stock.tolerance.warning.form</field>
+        <field name="model">dnw.stock.tolerance.warning</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="line_ids">
+                    <list>
+                        <field name="description"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="reason" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_continue" type="object" string="Continue" class="btn-primary" data-hotkey="q"/>
+                    <button string="Go back" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

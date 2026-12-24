@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_privilege_tolerance" model="res.groups.privilege">
+        <field name="name">Tolerance Limits</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+    </record>
+
+    <record id="dnw_group_pass_tolerance" model="res.groups">
+        <field name="name">Pass tolerance limits</field>
+        <field name="privilege_id" ref="dnw_privilege_tolerance"/>
+    </record>
+
+    <record id="stock.group_stock_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('dnw_group_pass_tolerance'))]"/>
+    </record>
+
+    <record id="dnw_stock_tolerance_company_rule" model="ir.rule">
+        <field name="name">Tolerance Rule: user's companies</field>
+        <field name="model_id" ref="model_dnw_stock_tolerance"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

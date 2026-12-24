@@ -1,0 +1,151 @@
+<section class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; background-color:#fbfbfc; padding:24px 16px">
+<img src="icon.png" alt="DW icon" width="64" height="64" style="width:64px; height:64px; margin-bottom:12px"/>
+<h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; line-height:1.15; color:#141821; margin:0 0 8px 0">Receipt Tolerance</h1>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">Set once how much more or less than ordered you accept. Small shortages close by themselves. Too much needs a decision.</p>
+<p style="margin:0 0 8px 0"><span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 19</span>
+<span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
+<span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span>
+</p>
+<img src="01_warning_window_ce.png" alt="Community: the window Outside the limits lists the product and asks for a reason" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">2 kg short, and a question about a backorder</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">You order 1,000 kg of steel coil and 998 kg arrive. Odoo asks about a backorder for 2 kg that will never come. Create it, and someone has to clean it up later.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Far too much, and nobody decided</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Next time 1,500 kg arrive. Standard Odoo lets you receive it. It has no percentage limit for this.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Who accepted this?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Weeks later someone asks why the extra goods were taken in. The history does not give a reason.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">1. Set the limit once</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Make a rule with a percentage over, a percentage under and an action (Allow, Warn or Block), then choose it on a product, product category, vendor or company.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">2. Small shortages close by themselves</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">When a shortage is within the limit, you get no backorder question and no backorder, and a note is written on the receipt and the purchase order.</p>
+<img src="02_closed_without_backorder_ce.png" alt="Community: history note on a receipt, closed within tolerance, no backorder for the missing 2 kg" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">3. Too much is stopped for a decision</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">With Warn the receiver gives a reason to continue; with Block only a user with the permission can continue, also with a reason. The picture shows a Block rule with 2% over, on 500 kg of sheet.</p>
+<img src="03_block_message_ce.png" alt="Community: message that the total is above the allowed quantity" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Example with numbers</h2>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Order: 1,000 kg. Rule: 5% over, 0.5% under, action Warn.</p>
+<table class="table table-bordered" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:15px; color:#141821; width:100%; border:1px solid #d9dce3; margin:0 0 12px 0">
+<thead><tr><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Received in total</th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">What happens</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">994 kg</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Short by more than 0.5%. Odoo asks its backorder question, as usual.</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">998 kg</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Closed. No question, no backorder.</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">1,050 kg</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Accepted. This is exactly the limit.</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">1,080 kg</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">A window asks for a reason.</td></tr>
+</tbody>
+</table>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">With action Block, 1,080 kg gives an error to a user without the permission.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<li style="margin-bottom:6px">Percentage limits per product, product category, vendor or company. The first one found is used, in that order.</li>
+<li style="margin-bottom:6px">The limit is saved on the order lines when the order is approved. Changing a rule later leaves approved orders alone.</li>
+<li style="margin-bottom:6px">Small shortages close without a backorder.</li>
+<li style="margin-bottom:6px">Too much: allow, warn with a reason, or block.</li>
+<li style="margin-bottom:6px">A product that is not on the purchase order: allow (default), warn or block.</li>
+<li style="margin-bottom:6px">A permission, <strong>Pass tolerance limits</strong>. Inventory administrators have it by default.</li>
+<li style="margin-bottom:6px">A history note with the user, the quantities and the reason.</li>
+<li style="margin-bottom:6px">The check counts all receipts of the order line together, part receipts included.</li>
+<li style="margin-bottom:6px">Limits also work when you buy in another unit than you stock, for example dozens.</li>
+</ul>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Same screens in Community and Enterprise</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Warning window</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="01_warning_window_ce.png" alt="Community: window that asks for a reason" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="01_warning_window_ee.png" alt="Enterprise: window that asks for a reason" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Closed short</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="02_closed_without_backorder_ce.png" alt="Community: history note for a line closed within tolerance" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="02_closed_without_backorder_ee.png" alt="Enterprise: history note for a line closed within tolerance" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Block message</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="03_block_message_ce.png" alt="Community: message for a blocked receipt" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="03_block_message_ee.png" alt="Enterprise: message for a blocked receipt" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Tolerance rule</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="04_tolerance_rule_ce.png" alt="Community: tolerance rule" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="04_tolerance_rule_ee.png" alt="Enterprise: tolerance rule" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Rule on a product</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="05_product_rule_ce.png" alt="Community: product form, Purchase tab, block Receiving" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="05_product_rule_ee.png" alt="Enterprise: product form, Purchase tab, block Receiving" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Settings</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="06_settings_ce.png" alt="Community: Purchase settings, default tolerance and unordered products" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="06_settings_ee.png" alt="Enterprise: Purchase settings, default tolerance and unordered products" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<li style="margin-bottom:6px">Only receipts are checked. Sales deliveries, internal transfers and vendor bills are not.</li>
+<li style="margin-bottom:6px">A product billed on ordered quantities (Control Policy) is never closed short, because the bill would be for the full quantity. The check for too much still applies.</li>
+<li style="margin-bottom:6px">In Enterprise Barcode, the bridge module Receipt Tolerance Barcode installs itself, and Barcode asks about a backorder only for lines that really get one. Tested in a desktop browser only, without a scanner or a phone.</li>
+<li style="margin-bottom:6px">A closed shortage is not coming. A delivery that waits for the full quantity stays short. Only linked deliveries (make to order) get a note.</li>
+<li style="margin-bottom:6px">A reordering rule may buy the missing quantity again.</li>
+<li style="margin-bottom:6px">A line is not closed while another receipt for it is still open.</li>
+<li style="margin-bottom:6px">Orders approved before installation have no limits. Kit lines are not checked.</li>
+</ul>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">The ordered quantity is never changed. Installing creates no rule and changes nothing until you set one.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in three steps</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<li style="margin-bottom:6px"><strong>Install</strong> the module Receipt Tolerance. It installs Stock Tolerance Rules too and needs only free Odoo apps.</li>
+<li style="margin-bottom:6px"><strong>Create a rule</strong> under Purchase &gt; Configuration &gt; Receipt Tolerances.</li>
+<li style="margin-bottom:6px"><strong>Choose it</strong> on a product, category or vendor, or as Default Receipt Tolerance under Settings &gt; Purchase.</li>
+</ul>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Does installing change how we receive?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">No. No rule is created, and unordered products are allowed, as before.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">A product and its vendor both have a rule. Which one counts?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The product rule, even if it is weaker. The order is product, category and its parents, vendor, company.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Can the warehouse work without Purchase rights?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Yes. A warehouse user can validate, continue past a warning and get the notes.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Is the order or the bill changed?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The ordered quantity is never changed. Vendor bills are not checked. As in standard Odoo, an accepted unordered product is added to the order.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Can we see the limit on an order?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Yes. Show the optional columns Over % and Under % on the order lines.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Can we remove it?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Yes. Rules, fields and saved limits are removed. Orders, receipts and notes stay.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Made by Daniel Widjojo, danielwidjojo.dev. Odoo implementation, custom development and training, Odoo 12 to 19, Community and Enterprise.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Free help by email with a problem in this module: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>
+</section>

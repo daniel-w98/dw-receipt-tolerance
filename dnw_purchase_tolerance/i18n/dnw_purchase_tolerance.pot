@@ -1,0 +1,221 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dnw_purchase_tolerance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:38+0000\n"
+"PO-Revision-Date: 2026-12-24 12:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dnw_purchase_tolerance
+#. odoo-python
+#: code:addons/dnw_purchase_tolerance/models/stock_move.py:0
+msgid ""
+"%(receipt)s (%(order)s) closed %(missing)s %(unit)s of %(product)s short, "
+"within tolerance. No more is coming from that order line. Check whether this"
+" delivery can go out with less."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#. odoo-python
+#: code:addons/dnw_purchase_tolerance/models/stock_move.py:0
+msgid ""
+"%(receipt)s closed within tolerance. %(product)s: ordered %(ordered)s "
+"%(unit)s, received %(received)s %(unit)s. No backorder for the missing "
+"%(missing)s %(unit)s."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__purchase_order_line__dnw_tolerance_action__allow
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__res_company__dnw_unordered_receipt_action__allow
+msgid "Allow"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_over
+msgid "Allowed Over (%)"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_under
+msgid "Allowed Under (%)"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__purchase_order_line__dnw_tolerance_action__block
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__res_company__dnw_unordered_receipt_action__block
+msgid "Block"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__dnw_receipt_tolerance_id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__dnw_receipt_tolerance_id
+msgid "Default Receipt Tolerance"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_partner__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_move__display_name
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_set
+msgid "Has Tolerance"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_partner__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_move__id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_product_category__dnw_receipt_tolerance_id
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_product_product__dnw_receipt_tolerance_id
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_product_template__dnw_receipt_tolerance_id
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_res_partner__dnw_receipt_tolerance_id
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_res_users__dnw_receipt_tolerance_id
+msgid ""
+"Limits for receiving. Product comes first, then category, vendor and "
+"company."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_purchase_order_view_form
+msgid "Over %"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_product_category
+msgid "Product Category"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_product_template_view_form
+msgid "Receiving"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__dnw_receipt_tolerance_id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_product__dnw_receipt_tolerance_id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__dnw_receipt_tolerance_id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_partner__dnw_receipt_tolerance_id
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_users__dnw_receipt_tolerance_id
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_res_config_settings_view_form
+msgid "Receipt Tolerance"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.actions.act_window,name:dnw_purchase_tolerance.dnw_receipt_tolerance_action
+#: model:ir.ui.menu,name:dnw_purchase_tolerance.dnw_receipt_tolerance_menu
+msgid "Receipt Tolerances"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#. odoo-python
+#: code:addons/dnw_purchase_tolerance/models/purchase_order_line.py:0
+msgid "The saved tolerance limits cannot be changed by hand."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_action
+msgid "Tolerance Action"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_purchase_order_view_form
+msgid "Under %"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__dnw_unordered_receipt_action
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__dnw_unordered_receipt_action
+msgid "Unordered Products"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_res_company__dnw_receipt_tolerance_id
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_res_config_settings__dnw_receipt_tolerance_id
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_res_config_settings_view_form
+msgid ""
+"Used when the product, category and vendor have no rule. Small shortages "
+"then close without a backorder: a waiting delivery stays short, and a "
+"reordering rule may buy the rest again."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__purchase_order_line__dnw_tolerance_action__warn
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__res_company__dnw_unordered_receipt_action__warn
+msgid "Warn"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_res_company__dnw_unordered_receipt_action
+#: model:ir.model.fields,help:dnw_purchase_tolerance.field_res_config_settings__dnw_unordered_receipt_action
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_res_config_settings_view_form
+msgid ""
+"What happens when a receipt has a product that is not on the purchase order."
+msgstr ""

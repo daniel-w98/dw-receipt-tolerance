@@ -1,0 +1,124 @@
+# Receipt Tolerance
+
+Set once how much difference is acceptable on a receipt. Odoo 19, Community and Enterprise.
+
+- A small shortage closes the order line: no backorder question and no backorder.
+- Too much opens a window that asks for a reason, or is blocked.
+- A product that is not on the purchase order can be allowed, warned or blocked.
+
+The ordered quantity is never changed.
+
+## Install
+
+Copy `dnw_stock_tolerance` and `dnw_purchase_tolerance` to your addons path, restart Odoo,
+update the apps list and install **Receipt Tolerance**. It needs only free Odoo apps
+(`purchase_stock`). Installing creates no rule and changes nothing.
+
+## Set up in 5 steps
+
+1. Open **Purchase > Configuration > Receipt Tolerances** and click **New**.
+2. Enter a name, Allowed Over (%), Allowed Under (%) and the action.
+3. Choose the rule in **Receipt Tolerance** on a product (Purchase tab), a product category or
+   a vendor (Sales & Purchase tab). For all other products, set **Default Receipt Tolerance**
+   in **Settings > Purchase**.
+4. In the same place, choose what happens with **Unordered Products**.
+5. Give **Pass tolerance limits** to the people who may pass a block.
+
+The first rule found is used, in this order: product, category then its parent categories,
+vendor, company. Limits are calculated and shown in the smaller of the order unit and the
+product unit. The rule is saved on the order lines when the order is approved. Show the columns
+**Over %** and **Under %** on the order to see it. Changing a rule later
+does not change approved orders.
+
+## Example: 1,000 kg
+
+A rule with 5% over, 0.5% under and action Warn:
+
+| Received in total | Result |
+|---|---|
+| 994 kg | As Odoo: backorder question |
+| 998 kg | Closed. No question, no backorder |
+| 1,050 kg | Accepted |
+| 1,080 kg | Window asks for a reason |
+
+| Action | Above the allowed quantity |
+|---|---|
+| Allow | Accepted. Only the shortage rule is used |
+| Warn | Everyone who can validate may continue with a reason |
+| Block | Needs the permission and a reason |
+
+## Permissions
+
+| Who | Rules |
+|---|---|
+| Inventory user, purchase user | Read |
+| Inventory administrator, purchase administrator | Read, create, change, delete |
+
+**Pass tolerance limits** (under Supply Chain, **Tolerance Limits**) is needed to pass a block.
+Inventory administrators have it by default.
+
+A warehouse user without Purchase rights can validate and continue past a warning, and so can a
+purchase user who is allowed to validate receipts. With Sales installed, Odoo itself refuses
+receipts to a user without Inventory rights.
+
+## Before you use it
+
+- A line is not closed while another receipt for it is still open.
+- A closed shortage is not coming. A sales delivery that waits for the full quantity stays
+  short. Linked deliveries (make to order) get a note. Others do not.
+- A reordering rule may buy the missing quantity again.
+- A product billed on ordered quantities (Control Policy) is never closed, because the bill
+  would be for the full quantity. The excess check still applies.
+
+## Known limits
+
+- In the Enterprise Barcode app the bridge module
+  [Receipt Tolerance Barcode](../dnw_purchase_tolerance_barcode/README.md) is needed. Without it
+  Barcode announces a backorder for a line that is closed. It installs itself when Barcode is
+  installed. Tested in a desktop browser only, without a scanner or a phone.
+- Odoo stores move quantities in the product unit with 2 decimals. With a large product unit
+  such as tonnes, set more decimals in "Product Unit" for exact figures.
+
+- Deliveries, internal transfers and vendor bills are not checked.
+- With **Unordered Products** on Allow, Odoo works as without the module: a user without
+  Purchase rights gets Odoo's access error when the receipt has a product that is not on
+  the order.
+- Kit lines are not checked and not closed. A kit part added by hand counts as not ordered.
+- Orders approved before the installation have no limits.
+- Raising the ordered quantity after a close brings the closed rest back.
+- An exchange return with "Update quantities on SO/PO" off can be blocked.
+- Only a direct `_action_done` call from code passes a Warn rule without a reason.
+- One blocked receipt stops all receipts validated together.
+- With multi-step deliveries, the note is on the linked transfer that exists at that moment,
+  for example the pick.
+- Do not install together with OCA `purchase_stock_restrict_over_receipt`, which blocks every
+  excess (from its description, not tested).
+
+## Technical notes
+
+- New fields: `dnw_receipt_tolerance_id` on product template, category, partner (all per
+  company) and company; `dnw_unordered_receipt_action` on company; `dnw_tolerance_set`,
+  `dnw_tolerance_over`, `dnw_tolerance_under`, `dnw_tolerance_action` on purchase order lines.
+  Users and imports cannot write the last four.
+- Extended methods: `purchase.order.button_approve`, `purchase.order.line.create` and `write`,
+  `stock.picking._check_backorder`, `stock.move._action_done`, `_create_backorder` and
+  `_action_synch_order`.
+- After a user continues in the window, Odoo adds the extra product to the order with system
+  rights.
+- Uninstalling removes the rules, fields and saved limits. Orders, receipts and notes stay.
+
+## Tests
+
+```
+odoo-bin -d TEST_DATABASE -i dnw_purchase_tolerance \
+  --test-tags /dnw_stock_tolerance,/dnw_purchase_tolerance --stop-after-init
+```
+
+The tests for kits, dropshipping and subcontracting are skipped when those modules are not
+installed.
+
+## Support and licence
+
+[hello@danielwidjojo.dev](mailto:hello@danielwidjojo.dev), https://danielwidjojo.dev
+
+LGPL-3. Author: Daniel Widjojo.

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+dnw_access_tolerance_stock_user,dnw.stock.tolerance stock user,model_dnw_stock_tolerance,stock.group_stock_user,1,0,0,0
+dnw_access_tolerance_stock_manager,dnw.stock.tolerance stock manager,model_dnw_stock_tolerance,stock.group_stock_manager,1,1,1,1
+dnw_access_tolerance_warning,dnw.stock.tolerance.warning stock user,model_dnw_stock_tolerance_warning,stock.group_stock_user,1,1,0,0
+dnw_access_tolerance_warning_line,dnw.stock.tolerance.warning.line stock user,model_dnw_stock_tolerance_warning_line,stock.group_stock_user,1,0,0,0

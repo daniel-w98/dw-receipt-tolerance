@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_product_template_view_form" model="ir.ui.view">
+        <field name="name">product.template.form.dnw.receipt.tolerance</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- not inside "bill": Odoo shows that group to purchase administrators only -->
+            <group name="bill" position="after">
+                <group string="Receiving" name="dnw_receiving" invisible="type != 'consu'">
+                    <field name="dnw_receipt_tolerance_id"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="dnw_product_category_view_form" model="ir.ui.view">
+        <field name="name">product.category.form.dnw.receipt.tolerance</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <group name="first" position="inside">
+                <field name="dnw_receipt_tolerance_id"
+                       groups="stock.group_stock_user,purchase.group_purchase_user"/>
+            </group>
+        </field>
+    </record>
+</odoo>

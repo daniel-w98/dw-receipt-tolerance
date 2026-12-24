@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+dnw_access_tolerance_purchase_user,dnw.stock.tolerance purchase user,dnw_stock_tolerance.model_dnw_stock_tolerance,purchase.group_purchase_user,1,0,0,0
+dnw_access_tolerance_purchase_manager,dnw.stock.tolerance purchase manager,dnw_stock_tolerance.model_dnw_stock_tolerance,purchase.group_purchase_manager,1,1,1,1
+dnw_access_tolerance_warning_purchase_user,dnw.stock.tolerance.warning purchase user,dnw_stock_tolerance.model_dnw_stock_tolerance_warning,purchase.group_purchase_user,1,1,0,0
+dnw_access_tolerance_warning_line_purchase_user,dnw.stock.tolerance.warning.line purchase user,dnw_stock_tolerance.model_dnw_stock_tolerance_warning_line,purchase.group_purchase_user,1,0,0,0
