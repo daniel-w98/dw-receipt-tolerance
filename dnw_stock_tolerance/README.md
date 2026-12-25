@@ -11,6 +11,8 @@ This is the base module. It does not change any transfer by itself. To check rec
 - The list under **Inventory > Configuration > Tolerance Rules**.
 - The permission **Pass tolerance limits**.
 - The window **Outside the limits**, which asks for a reason and writes it in the history.
+- Who accepted a transfer outside the limits, when and why: three fields on the transfer, and the list
+  **Inventory > Reporting > Accepted Outside Limits** for Inventory administrators.
 
 ## Install
 
@@ -53,6 +55,9 @@ Inventory administrators have it by default.
   The context key `dnw_skip_tolerance` must name such a window of the same user, also for a
   Warn. Only a direct `_action_done` call from code passes a Warn. Users cannot create the
   window; they only write the reason in it.
+
+- `dnw_accept_user_id`, `dnw_accept_date` and `dnw_accept_reason` on `stock.picking` are written by the
+  window only. Users and imports cannot change them.
 
 ## Tests
 

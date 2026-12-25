@@ -125,6 +125,8 @@ class TestClosedMoves(ToleranceCommon):
                 self._closed(picking, user)
 
     def test_bar_08_batch_skips_the_empty_receipt(self):
+        if 'stock.picking.batch' not in self.env:
+            self.skipTest('needs the app Batch Transfers')
         order_a, first = self._entered(998)
         order_b, second = self._entered(900, products=(self.product_b,))
         _order, empty = self._entered(None)

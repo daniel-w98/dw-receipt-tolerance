@@ -66,6 +66,32 @@ The message when a Block rule stops a user without the permission:
 
 ![Message that 560 kg is more than the 510 kg allowed](../dnw_purchase_tolerance/static/description/03_block_message_ce.png)
 
+## Reports
+
+### Which vendors deliver too much or too little?
+
+Purchase administrators open **Purchase > Reporting > Receipt Differences**. The table shows each vendor with the number of lines received over and short, and their value at the order price.
+
+![Differences by vendor](../dnw_purchase_tolerance/static/description/07_receipt_differences_ce.png)
+
+In this example Northgate Steel delivered too much four times, worth 435.20. Lindqvist Metals was short three times, worth 441.20.
+
+Switch to the list to see each order line. The button at the end of a row opens the order.
+
+![Differences for each order line](../dnw_purchase_tolerance/static/description/08_difference_list_ce.png)
+
+- The report opens with the filter **Differences**. Remove it to see exact receipts and open lines too.
+- **Result** is Over, Short, Exact, Open or Not Ordered. Open means that a receipt is still waiting, so nothing is counted as short yet.
+- **Limit Status** says whether the difference is within the limits saved on the order line.
+
+### Who accepted this?
+
+Inventory administrators open **Inventory > Reporting > Accepted Outside Limits**. It lists every receipt that somebody accepted in the window **Outside the limits**, with the reason.
+
+![Accepted receipts with the reason](../dnw_purchase_tolerance/static/description/09_accepted_outside_limits_ce.png)
+
+The receipt itself shows the same person, date and reason. Nobody can change them later.
+
 ## Examples with numbers
 
 Order 1,000 kg of steel coil. Rule: 5% over, 0.5% under, action Warn.
@@ -98,6 +124,9 @@ Check these: the order was approved before installation or without a rule; the p
 **Is the vendor bill checked?**
 No.
 
+**We already use version 1.0.0. How do we get the reports?**
+Upgrade **Stock Tolerance Rules** (`-u dnw_stock_tolerance`). This also upgrades Receipt Tolerance. Upgrading only Receipt Tolerance is not enough.
+
 **Can we remove the module?**
 Yes. Rules, fields and saved limits are removed. Orders, receipts and notes stay.
 
@@ -115,6 +144,11 @@ Yes. Rules, fields and saved limits are removed. Orders, receipts and notes stay
 - One blocked receipt stops all receipts validated together.
 - Raising the ordered quantity after a close brings the closed rest back.
 - An exchange return with "Update quantities on SO/PO" off can be blocked.
+- **Receipt Differences** uses the ordered quantity of today. If the order was changed after the receipt, the row changes too.
+- A line added by hand on the receipt, for a product that is also on the order, is not linked to the order line. The report then shows the order line as short.
+- A product that is not on the order gives no row when Odoo does not add it to the order.
+- Values are in the currency of each company. Do not add up companies with different currencies.
+- Receipts accepted before this version are not in **Accepted Outside Limits**. The reason is only in their history.
 - Do not install together with OCA `purchase_stock_restrict_over_receipt`, which blocks every excess (from its description, not tested).
 
 ## Contact

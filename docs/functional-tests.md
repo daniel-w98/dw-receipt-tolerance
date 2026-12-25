@@ -124,3 +124,15 @@ Requirements: TOL-18
 - Setup: run this last.
 - Steps: **Apps**, remove the **Apps** filter, search "Tolerance". On **Stock Tolerance Rules** (`dnw_stock_tolerance`) open the menu on the card, choose **Uninstall** and confirm. Open an old order and receipt, then repeat FT-TOL-01.
 - Expected: old orders, receipts and notes are still there. Odoo asks about backorders and accepts excess as usual.
+
+### FT-TOL-17 Receipt Differences
+Requirements: TOL-19
+- Setup: rule Steel warn on two products. Two vendors.
+- Steps: vendor 1, order 1,000 at 1.40, receive 1,080 and accept with a reason. Vendor 2, order 300 at 9.20, receive 281, choose **No Backorder**. Vendor 2, order 240, receive 120, choose **Create Backorder**. As purchase administrator open **Purchase > Reporting > Receipt Differences**.
+- Expected: vendor 1 has 1 line over, value 112.00. Vendor 2 has 1 line short, value 174.80. The third order is not in the table. Remove the filter **Differences** in the list: it is there as Open.
+
+### FT-TOL-18 Accepted Outside Limits
+Requirements: TOL-20
+- Setup: after FT-TOL-17.
+- Steps: as Inventory administrator open **Inventory > Reporting > Accepted Outside Limits**, and open the receipt.
+- Expected: the receipt of 1,080 is in the list with your name, the date and the reason. The receipt shows the same and you cannot change it.
