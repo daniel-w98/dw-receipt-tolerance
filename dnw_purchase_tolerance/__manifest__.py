@@ -22,7 +22,7 @@ or is blocked. Products that are not on the purchase order can be warned or bloc
         'views/purchase_order_views.xml',
         'report/dnw_receipt_difference_views.xml',
     ],
-    'images': ['static/description/cover.png', 'static/description/cover_screenshot.png'],
+    'images': ['static/description/cover.png'],
     'installable': True,
     'application': False,
 }
