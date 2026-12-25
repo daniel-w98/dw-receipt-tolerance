@@ -2,7 +2,7 @@
     'name': 'Stock Tolerance Rules',
     'version': '18.0.1.1.0',
     'category': 'Supply Chain/Inventory',
-    'summary': 'Rules for how much more or less than ordered is accepted',
+    'summary': 'Inventory tolerance rules for how much more or less than ordered is accepted, used by the module Receipt Tolerance',
     'description': """
 Tolerance rules with a percentage over and under, an action (Allow, Warn or Block),
 a permission to pass a block and a window that asks for a reason.

@@ -2,7 +2,7 @@
     'name': 'Receipt Tolerance Barcode',
     'version': '18.0.1.0.0',
     'category': 'Supply Chain/Purchase',
-    'summary': 'Barcode asks about a backorder only for lines that will really get one',
+    'summary': 'Barcode receipt and barcode backorder: Barcode asks about a backorder only for lines that will really get one',
     'description': """
 Bridge between Receipt Tolerance and the Barcode app of Odoo Enterprise.
 A line that closes within tolerance is not announced as a backorder.
