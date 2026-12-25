@@ -137,6 +137,6 @@ installed.
 
 ## Support and licence
 
-[hello@danielwidjojo.dev](mailto:hello@danielwidjojo.dev), https://danielwidjojo.dev
+hello@danielwidjojo.dev
 
 LGPL-3. Author: Daniel Widjojo.
