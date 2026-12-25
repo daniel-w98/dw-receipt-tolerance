@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260817\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:38+0000\n"
-"PO-Revision-Date: 2026-12-24 12:38+0000\n"
+"POT-Creation-Date: 2026-12-25 02:11+0000\n"
+"PO-Revision-Date: 2026-12-25 02:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -62,6 +62,30 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #: model:ir.model.fields,help:dnw_stock_tolerance.field_dnw_stock_tolerance__under_percent
 msgid "A shortage up to this percentage closes the line without a backorder."
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_picking__dnw_accept_reason
+msgid "Accept Reason"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_picking__dnw_accept_user_id
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_accepted_view_search
+msgid "Accepted By"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model:ir.model.fields,field_description:dnw_stock_tolerance.field_stock_picking__dnw_accept_date
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_accepted_view_search
+msgid "Accepted On"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model:ir.actions.act_window,name:dnw_stock_tolerance.dnw_accepted_action
+#: model:ir.ui.menu,name:dnw_stock_tolerance.dnw_accepted_menu
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_picking_view_search
+msgid "Accepted Outside Limits"
 msgstr ""
 
 #. module: dnw_stock_tolerance
@@ -122,6 +146,11 @@ msgstr ""
 #. module: dnw_stock_tolerance
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance__company_id
 msgid "Company"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_accepted_view_search
+msgid "Contact"
 msgstr ""
 
 #. module: dnw_stock_tolerance
@@ -196,8 +225,18 @@ msgid "Line"
 msgstr ""
 
 #. module: dnw_stock_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_accepted_view_search
+msgid "Month"
+msgstr ""
+
+#. module: dnw_stock_tolerance
 #: model:ir.model.fields,field_description:dnw_stock_tolerance.field_dnw_stock_tolerance__name
 msgid "Name"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model_terms:ir.actions.act_window,help:dnw_stock_tolerance.dnw_accepted_action
+msgid "Nothing was accepted outside the limits"
 msgstr ""
 
 #. module: dnw_stock_tolerance
@@ -215,6 +254,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/dnw_stock_tolerance/models/stock_picking.py:0
 msgid "Outside the limits"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
+msgid "Over %"
 msgstr ""
 
 #. module: dnw_stock_tolerance
@@ -286,7 +330,13 @@ msgstr ""
 
 #. module: dnw_stock_tolerance
 #: model:ir.model,name:dnw_stock_tolerance.model_stock_picking
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_accepted_view_search
 msgid "Transfer"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
+msgid "Under %"
 msgstr ""
 
 #. module: dnw_stock_tolerance
@@ -315,11 +365,7 @@ msgid "What happens above the allowed quantity."
 msgstr ""
 
 #. module: dnw_stock_tolerance
-#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
-msgid "Over %"
-msgstr ""
-
-#. module: dnw_stock_tolerance
-#: model_terms:ir.ui.view,arch_db:dnw_stock_tolerance.dnw_stock_tolerance_view_list
-msgid "Under %"
+#. odoo-python
+#: code:addons/dnw_stock_tolerance/models/stock_picking.py:0
+msgid "Who accepted a transfer, when and why cannot be changed by hand."
 msgstr ""

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260817\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:38+0000\n"
-"PO-Revision-Date: 2026-12-24 12:38+0000\n"
+"POT-Creation-Date: 2026-12-25 02:11+0000\n"
+"PO-Revision-Date: 2026-12-25 02:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -40,11 +40,13 @@ msgid "Allow"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__over_percent
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_over
 msgid "Allowed Over (%)"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__under_percent
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_under
 msgid "Allowed Under (%)"
 msgstr ""
@@ -56,8 +58,19 @@ msgid "Block"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__user_id
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Buyer"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model:ir.model,name:dnw_purchase_tolerance.model_res_company
 msgid "Companies"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__company_id
+msgid "Company"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
@@ -71,12 +84,38 @@ msgid "Contact"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_company__dnw_receipt_tolerance_id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_config_settings__dnw_receipt_tolerance_id
 msgid "Default Receipt Tolerance"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_list
+msgid "Diff. %"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__difference
+msgid "Difference"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__difference_percent
+msgid "Difference (%)"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Differences"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__display_name
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__display_name
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__display_name
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order__display_name
@@ -90,11 +129,17 @@ msgid "Display Name"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__result__exact
+msgid "Exact"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order_line__dnw_tolerance_set
 msgid "Has Tolerance"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_category__id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_purchase_order__id
@@ -105,6 +150,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_move__id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_stock_picking__id
 msgid "ID"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__limit_status
+msgid "Limit Status"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
@@ -119,22 +169,84 @@ msgid ""
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Month"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__limit_status__no_limits
+msgid "No Limits"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.actions.act_window,help:dnw_purchase_tolerance.dnw_receipt_difference_action
+msgid "No receipt differences"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_list
+msgid "Open the order"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_list
+msgid "Order"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__date_order
+msgid "Order Date"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__order_line_id
+msgid "Order Line"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.actions.act_window,help:dnw_purchase_tolerance.dnw_receipt_difference_action
+msgid "Order lines that were received over or short show up here."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__ordered
+msgid "Ordered"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__limit_status__outside
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Outside Limits"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__result__over
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Over"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_purchase_order_view_form
 msgid "Over %"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
 #: model:ir.model,name:dnw_purchase_tolerance.model_product_template
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__product_id
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
 msgid "Product"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
 #: model:ir.model,name:dnw_purchase_tolerance.model_product_category
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__categ_id
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
 msgid "Product Category"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
 #: model:ir.model,name:dnw_purchase_tolerance.model_purchase_order
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__order_id
 msgid "Purchase Order"
 msgstr ""
 
@@ -144,8 +256,15 @@ msgid "Purchase Order Line"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
-#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_product_template_view_form
-msgid "Receiving"
+#: model:ir.model,name:dnw_purchase_tolerance.model_dnw_receipt_difference
+msgid "Receipt Difference"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.actions.act_window,name:dnw_purchase_tolerance.dnw_receipt_difference_action
+#: model:ir.ui.menu,name:dnw_purchase_tolerance.dnw_receipt_difference_menu
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_pivot
+msgid "Receipt Differences"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
@@ -165,6 +284,40 @@ msgid "Receipt Tolerances"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__received
+msgid "Received"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__date_received
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Received Date"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_product_template_view_form
+msgid "Receiving"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__result
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Result"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__result__short
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Short"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__result__open
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Still Open"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model:ir.model,name:dnw_purchase_tolerance.model_stock_move
 msgid "Stock Move"
 msgstr ""
@@ -181,6 +334,16 @@ msgid "Tolerance Action"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_list
+msgid "Total Over"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_list
+msgid "Total Short"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model:ir.model,name:dnw_purchase_tolerance.model_stock_picking
 msgid "Transfer"
 msgstr ""
@@ -188,6 +351,17 @@ msgstr ""
 #. module: dnw_purchase_tolerance
 #: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_purchase_order_view_form
 msgid "Under %"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__result__unordered
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Unordered"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
@@ -207,6 +381,22 @@ msgid ""
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__value_over
+msgid "Value Over"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__value_short
+msgid "Value Short"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__partner_id
+#: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_receipt_difference_view_search
+msgid "Vendor"
+msgstr ""
+
+#. module: dnw_purchase_tolerance
 #: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__purchase_order_line__dnw_tolerance_action__warn
 #: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__res_company__dnw_unordered_receipt_action__warn
 msgid "Warn"
@@ -218,4 +408,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_res_config_settings_view_form
 msgid ""
 "What happens when a receipt has a product that is not on the purchase order."
+msgstr ""
+
+#. module: dnw_purchase_tolerance
+#: model:ir.model.fields.selection,name:dnw_purchase_tolerance.selection__dnw_receipt_difference__limit_status__within
+msgid "Within Limits"
 msgstr ""

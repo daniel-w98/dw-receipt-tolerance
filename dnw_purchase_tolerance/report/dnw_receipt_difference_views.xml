@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_receipt_difference_view_pivot" model="ir.ui.view">
+        <field name="name">dnw.receipt.difference.pivot</field>
+        <field name="model">dnw.receipt.difference</field>
+        <field name="arch" type="xml">
+            <pivot string="Receipt Differences">
+                <field name="partner_id" type="row"/>
+                <field name="result" type="col"/>
+                <field name="value_over" type="measure"/>
+                <field name="value_short" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="dnw_receipt_difference_view_list" model="ir.ui.view">
+        <field name="name">dnw.receipt.difference.list</field>
+        <field name="model">dnw.receipt.difference</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="date_received" options="{'show_time': False}"/>
+                <field name="order_id" string="Order"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="user_id" optional="hide"/>
+                <field name="date_order" optional="hide"/>
+                <field name="ordered"/>
+                <field name="received"/>
+                <field name="difference"/>
+                <field name="uom_id" groups="uom.group_uom" optional="show"/>
+                <field name="difference_percent" string="Diff. %" optional="show"/>
+                <field name="over_percent" optional="hide"/>
+                <field name="under_percent" optional="hide"/>
+                <field name="value_over" sum="Total Over"/>
+                <field name="value_short" sum="Total Short"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="result" widget="badge" decoration-warning="result in ('over', 'unordered')"
+                       decoration-danger="result == 'short'" decoration-info="result == 'open'"
+                       decoration-success="result == 'exact'"/>
+                <field name="limit_status" optional="show"/>
+                <button name="action_open_order" type="object" title="Open the order" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dnw_receipt_difference_view_search" model="ir.ui.view">
+        <field name="name">dnw.receipt.difference.search</field>
+        <field name="model">dnw.receipt.difference</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="order_id"/>
+                <field name="categ_id"/>
+                <field name="user_id"/>
+                <filter name="differences" string="Differences"
+                        domain="[('result', 'in', ('over', 'short', 'unordered'))]"/>
+                <separator/>
+                <filter name="over" string="Over" domain="[('result', '=', 'over')]"/>
+                <filter name="short" string="Short" domain="[('result', '=', 'short')]"/>
+                <filter name="open" string="Still Open" domain="[('result', '=', 'open')]"/>
+                <filter name="unordered" string="Unordered" domain="[('result', '=', 'unordered')]"/>
+                <separator/>
+                <filter name="outside" string="Outside Limits" domain="[('limit_status', '=', 'outside')]"/>
+                <separator/>
+                <filter name="date_received" string="Received Date" date="date_received"/>
+                <group>
+                    <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_user" string="Buyer" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'result'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date_received:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dnw_receipt_difference_action" model="ir.actions.act_window">
+        <field name="name">Receipt Differences</field>
+        <field name="res_model">dnw.receipt.difference</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_differences': 1,
+                               'pivot_measures': ['__count', 'value_over', 'value_short']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No receipt differences</p>
+            <p>Order lines that were received over or short show up here.</p>
+        </field>
+    </record>
+
+    <menuitem id="dnw_receipt_difference_menu" name="Receipt Differences"
+              parent="purchase.purchase_report_main" action="dnw_receipt_difference_action"
+              sequence="110"/>
+</odoo>

@@ -13,6 +13,12 @@ Set once how much difference is acceptable on a purchase receipt. Small shortage
 | 1,050 kg | Accepted |
 | 1,080 kg | Window asks for a reason |
 
+## Reports
+
+**Receipt Differences** shows what each vendor delivered over or short, in quantity, percent and value. **Accepted Outside Limits** shows who accepted a receipt outside the limits, when and why.
+
+![Receipt differences by vendor](dnw_purchase_tolerance/static/description/07_receipt_differences_ce.png)
+
 ## Modules
 
 | Module | What it does |
@@ -26,6 +32,8 @@ Set once how much difference is acceptable on a purchase receipt. Small shortage
 1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Receipt Tolerance** and press **Activate**.
+
+Already using version 1.0.0? Upgrade **Stock Tolerance Rules** (`-u dnw_stock_tolerance`). This also upgrades Receipt Tolerance. Upgrading only Receipt Tolerance is not enough.
 
 Try new modules on a copy of your database first. The [user guide](docs/user-guide.md) shows the setup and daily use. Known limits are in the README of each module.
 
