@@ -7,7 +7,7 @@
 Bridge between Receipt Tolerance and the Barcode app of Odoo Enterprise.
 A line that closes within tolerance is not announced as a backorder.
 """,
-    'author': 'Daniel Widjojo',
+    'author': 'Daniel Widjojo, danielwidjojo.dev',
     'website': 'https://danielwidjojo.dev',
     'support': 'hello@danielwidjojo.dev',
     'license': 'LGPL-3',

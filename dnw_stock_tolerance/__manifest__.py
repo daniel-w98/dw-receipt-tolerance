@@ -8,7 +8,7 @@ Tolerance rules with a percentage over and under, an action (Allow, Warn or Bloc
 a permission to pass a block and a window that asks for a reason.
 Install a module that applies the rules, for example Receipt Tolerance.
 """,
-    'author': 'Daniel Widjojo',
+    'author': 'Daniel Widjojo, danielwidjojo.dev',
     'website': 'https://danielwidjojo.dev',
     'support': 'hello@danielwidjojo.dev',
     'license': 'LGPL-3',
