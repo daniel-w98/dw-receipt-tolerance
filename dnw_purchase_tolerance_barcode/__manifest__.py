@@ -12,7 +12,7 @@ A line that closes within tolerance is not announced as a backorder.
     'support': 'hello@danielwidjojo.dev',
     'license': 'LGPL-3',
     'depends': ['dnw_purchase_tolerance', 'stock_barcode'],
-    'images': ['static/description/cover.png', 'static/description/cover_screenshot.png'],
+    'images': ['static/description/cover.png'],
     'assets': {
         'web.assets_backend': [
             'dnw_purchase_tolerance_barcode/static/src/barcode_picking_model.js',

@@ -20,7 +20,7 @@ Install a module that applies the rules, for example Receipt Tolerance.
         'views/stock_picking_views.xml',
         'wizard/dnw_stock_tolerance_warning_views.xml',
     ],
-    'images': ['static/description/cover.png', 'static/description/cover_screenshot.png'],
+    'images': ['static/description/cover.png'],
     'installable': True,
     'application': False,
 }
