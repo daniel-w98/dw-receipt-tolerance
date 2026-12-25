@@ -2,7 +2,7 @@
     'name': 'Receipt Tolerance',
     'version': '17.0.1.1.0',
     'category': 'Supply Chain/Purchase',
-    'summary': 'Close small shortages, warn or block when a receipt brings too much',
+    'summary': 'Purchase tolerance and receiving tolerance: close small shortages, warn or block an over receipt that brings too much',
     'description': """
 Set tolerance limits per product, category, vendor or company.
 A small shortage closes the order line without a backorder. Too much asks for a reason
