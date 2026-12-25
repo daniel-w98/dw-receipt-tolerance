@@ -13,6 +13,6 @@ class StockPicking(models.Model):
             return pickings
         return pickings.filtered(lambda picking: any(
             move not in closed and move.state != 'cancel'
-            and move.product_uom.compare(
+            and move.uom_id.compare(
                 move._get_picked_quantity() if move.picked else 0, move.product_uom_qty) < 0
             for move in picking.move_ids))

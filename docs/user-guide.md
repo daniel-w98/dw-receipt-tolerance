@@ -1,6 +1,6 @@
 # Receipt Tolerance: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 20, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 
@@ -113,7 +113,10 @@ Block: order 500 kg with 2% over and action Block. The limit is 510 kg. A receip
 No. There is no rule after installation, and unordered products are allowed.
 
 **Can the warehouse work without Purchase rights?**
-Yes. A warehouse user can validate, continue past a warning and get the notes. If Unordered Products is Allow, Odoo itself can refuse an extra product to a user without Purchase rights, as it does without the module.
+Yes. A warehouse user can validate, continue past a warning and get the notes.
+
+**Can a warehouse user receive a product that was not ordered?**
+Odoo 20 allows it, also without this module, after it asks about moves with no demand (**Keep lines**). With **Unordered Products** on Warn or Block the module asks for a reason or stops it, and the history says it.
 
 **A purchase user cannot validate receipts.**
 With Sales installed, Odoo itself refuses receipts to a user without Inventory rights.
@@ -124,8 +127,8 @@ Check these: the order was approved before installation or without a rule; the p
 **Is the vendor bill checked?**
 No.
 
-**We already use version 1.0.0. How do we get the reports?**
-Upgrade **Stock Tolerance Rules** (`-u dnw_stock_tolerance`). This also upgrades Receipt Tolerance. Upgrading only Receipt Tolerance is not enough.
+**Can we upgrade from Odoo 19?**
+Upgrading a database with data from Odoo 19 to Odoo 20 has not been tested. Try it on a copy first.
 
 **Can we remove the module?**
 Yes. Rules, fields and saved limits are removed. Orders, receipts and notes stay.

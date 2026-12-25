@@ -1,12 +1,12 @@
 # Receipt tolerance in Barcode: functional tests
 
-Odoo 19 Enterprise, test database only. These are steps to run, not results.
+Odoo 20 Enterprise, test database only. These are steps to run, not results.
 
 ## Before you start
 
 1. Do "Before you start" in `functional-tests.md` (Test Vendor, Warehouse Worker, rule **Steel warn**: over 5, under 0.5, Warn).
 2. Install **Barcode**. Check in **Apps** that **Receipt Tolerance Barcode** is installed; if not, install it.
-3. Make products A and B (Goods, tracked by quantity, unit kg, **Receipt Tolerance** = Steel warn) unless a test says otherwise. Use new products in each test.
+3. Make products A and B (Goods, **Track Inventory** by quantity, unit kg, **Receipt Tolerance** = Steel warn) unless a test says otherwise. Use new products in each test.
 4. Order: **Purchase > Orders > Purchase Orders > New**, 1,000 of each product, **Confirm Order**.
 5. Receive: **Barcode > Operations > Receipts**, open the receipt, tap the pencil on a line, type the quantity, save, then **Validate**.
 6. Operation type: **Inventory > Configuration > Operations Types > Receipts**, **Create Backorder** = Ask.
@@ -51,23 +51,24 @@ Requirements: BAR-06
 ### FT-BAR-08 Connection lost
 Requirements: BAR-07
 - Steps: receive A 998 and wait until the line is saved. In the browser's developer tools set the network to Offline, **Validate**. Go online, **Validate** again.
-- Expected: offline: the message **Connection lost**, no window, receipt not Done. Online: as FT-BAR-01.
+- Expected: offline: the buttons are grey, no window, receipt not Done. Online: as FT-BAR-01.
 
 ### FT-BAR-09 Leave the screen and come back
 Requirements: BAR-02
+- Use a user with Purchase rights: Odoo 20 itself needs them to leave the screen with an open quantity.
 - Steps: receive A 998, leave with the back arrow, open the receipt again, **Validate**.
 - Expected: two lines show (998 and 2). No window. Done with 998, no backorder, message names A.
 
 ### FT-BAR-10 Batch of two receipts
 Requirements: BAR-08
-- Setup: turn on **Batch Transfers** in **Inventory > Configuration > Settings**. Turning it off again does not uninstall the app. Order A, confirm; order B, confirm. In **Inventory > Operations > Receipts** select both, **Actions > Add to batch**, confirm the batch.
-- Steps: **Barcode > Batch Transfers**, receive A 998, B 900, **Validate**, **Validate**.
+- Setup: turn on **Batch, Wave & Cluster Transfers** in **Inventory > Configuration > Settings**. Order A, confirm; order B, confirm. In **Inventory > Operations > Receipts** select both, **Actions > Add to batch**, confirm the batch.
+- Steps: in **Barcode**, scan or type the name of the batch, receive A 998, B 900, **Validate**, **Validate**.
 - Expected: the window lists only B. One backorder for B 100. A closed, message names A.
 
-### FT-BAR-11 Operation type Always
+### FT-BAR-11 Operation type Always and Never
 Requirements: BAR-02
-- Steps: set **Create Backorder** = Always. Receive A 998 and B 900, **Validate**. Set it back to Ask.
-- Expected: no window. Backorder with B 100 only. A closed. No tolerance message (known limit).
+- Steps: set **Create Backorder** = Always. Receive A 998 and B 900, **Validate**, then **Validate** in the window. Repeat with new receipts and Never. Set it back to Ask.
+- Expected: the window lists only B. Always: backorder with B 100 only. Never: no backorder. A closed, message names A.
 
 ### FT-BAR-12 Signature or quality check still comes
 Requirements: BAR-02

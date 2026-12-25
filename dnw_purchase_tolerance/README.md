@@ -1,6 +1,6 @@
 # Receipt Tolerance
 
-Set once how much difference is acceptable on a receipt. Odoo 19, Community and Enterprise.
+Set once how much difference is acceptable on a receipt. Odoo 20, Community and Enterprise.
 
 - A small shortage closes the order line: no backorder question and no backorder.
 - Too much opens a window that asks for a reason, or is blocked.
@@ -90,9 +90,9 @@ receipts to a user without Inventory rights.
   such as tonnes, set more decimals in "Product Unit" for exact figures.
 
 - Deliveries, internal transfers and vendor bills are not checked.
-- With **Unordered Products** on Allow, Odoo works as without the module: a user without
-  Purchase rights gets Odoo's access error when the receipt has a product that is not on
-  the order.
+- With **Unordered Products** on Allow, Odoo works as without the module. Odoo 20 lets a
+  warehouse user without Purchase rights receive a product that is not on the order, after it
+  asks about moves with no demand. Set Warn or Block to check this.
 - Kit lines are not checked and not closed. A kit part added by hand counts as not ordered.
 - Orders approved before the installation have no limits.
 - Raising the ordered quantity after a close brings the closed rest back.
@@ -122,10 +122,9 @@ receipts to a user without Inventory rights.
   rights.
 - Uninstalling removes the rules, fields and saved limits. Orders, receipts and notes stay.
 
-## Upgrade from 1.0.0
+## Upgrade from Odoo 19
 
-Upgrade **Stock Tolerance Rules** (`-u dnw_stock_tolerance`). This also upgrades Receipt Tolerance.
-Upgrading only Receipt Tolerance is not enough.
+Upgrading a database with data from Odoo 19 to Odoo 20 has not been tested.
 
 ## Tests
 

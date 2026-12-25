@@ -1,6 +1,6 @@
 # Receipt tolerance: requirements
 
-Odoo 19, Community and Enterprise. Modules `dnw_stock_tolerance` (base) and `dnw_purchase_tolerance`.
+Odoo 20, Community and Enterprise. Modules `dnw_stock_tolerance` (base) and `dnw_purchase_tolerance`.
 
 ## Background
 
@@ -21,12 +21,12 @@ Odoo has no setting for how much difference is acceptable on a receipt. A buyer 
 
 ## Gap
 
-| Need | Standard Odoo 19 | Module adds |
+| Need | Standard Odoo 20 | Module adds |
 |---|---|---|
 | Limit on receiving too much | None in Community. Enterprise: Barcode has "Allow extra products" (other products only). Quality tolerance is for measured values | A percentage with Allow, Warn or Block |
 | Close a small shortage | Ask, Always or Never per operation type. No percentage | A percentage per order line |
 | Limits per product, category, vendor, company | None | Rules |
-| Products not on the order | Added to the order after validation | Allow, Warn or Block |
+| Products not on the order | A warehouse user may receive them after a question about moves with no demand. Added to the order after validation | Allow, Warn or Block |
 | Reason and permission | None | Both, written in the history |
 
 ## Requirements
@@ -85,7 +85,7 @@ Accept: 998 of 1,000 asks the backorder question.
 **TOL-15 Waiting delivery** (should). When a line closes short, a note is posted on each unfinished delivery linked through the chain of moves (make to order).
 Accept: no linked delivery, no note, no error. The delivery itself is not changed.
 
-**TOL-16 Access** (must). Inventory users and purchase users read rules. Inventory and purchase administrators create, change and delete. A record rule limits rules to the user's companies.
+**TOL-16 Access** (must). Inventory users and purchase users read rules. Inventory and purchase administrators create, change and delete. An access rule limits rules to the user's companies.
 Accept: a warehouse user without Purchase rights validates, continues and gets the notes, with no access error.
 
 **TOL-17 Two companies** (must). Rule fields on product, category and vendor differ per company. The default rule and Unordered Products belong to the company. The order's company decides, not the company the user has open.
@@ -144,7 +144,7 @@ Field **Reason** (required). Buttons **Continue**, **Go back**.
 - On a delivery: `{receipt} ({order}) closed {qty} {unit} of {product} short, within tolerance. No more is coming from that order line. Check whether this delivery can go out with less.`
 
 ## Out of scope and known limits
-Out of scope: deliveries, internal transfers, vendor bill checks, Odoo 18.
+Out of scope: deliveries, internal transfers, vendor bill checks, older Odoo versions.
 
 - A delivery not linked to the order (make to stock) gets no note.
 - A reordering rule may buy the missing quantity again.

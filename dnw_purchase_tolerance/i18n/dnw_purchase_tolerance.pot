@@ -4,16 +4,25 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:11+0000\n"
-"PO-Revision-Date: 2026-12-25 02:11+0000\n"
+"POT-Creation-Date: 2026-12-25 07:03+0000\n"
+"PO-Revision-Date: 2026-12-25 07:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: dnw_purchase_tolerance
+#: model:ir.module.module,description:base.module_dnw_purchase_tolerance
+msgid ""
+"\n"
+"Set tolerance limits per product, category, vendor or company.\n"
+"A small shortage closes the order line without a backorder. Too much asks for a reason\n"
+"or is blocked. Products that are not on the purchase order can be warned or blocked.\n"
+msgstr ""
 
 #. module: dnw_purchase_tolerance
 #. odoo-python
@@ -64,11 +73,12 @@ msgid "Buyer"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
-#: model:ir.model,name:dnw_purchase_tolerance.model_res_company
-msgid "Companies"
+#: model:ir.module.module,summary:base.module_dnw_purchase_tolerance
+msgid "Close small shortages, warn or block when a receipt brings too much"
 msgstr ""
 
 #. module: dnw_purchase_tolerance
+#: model:ir.model,name:dnw_purchase_tolerance.model_res_company
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_dnw_receipt_difference__company_id
 msgid "Company"
 msgstr ""
@@ -273,6 +283,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_product_template__dnw_receipt_tolerance_id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_partner__dnw_receipt_tolerance_id
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance.field_res_users__dnw_receipt_tolerance_id
+#: model:ir.module.module,shortdesc:base.module_dnw_purchase_tolerance
 #: model_terms:ir.ui.view,arch_db:dnw_purchase_tolerance.dnw_res_config_settings_view_form
 msgid "Receipt Tolerance"
 msgstr ""

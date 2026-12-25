@@ -82,7 +82,7 @@ class TestNegative(ToleranceCommon):
         move.move_line_ids.unlink()
         move.move_line_ids = [Command.create({
             'lot_name': lot, 'quantity': qty, 'product_id': move.product_id.id,
-            'product_uom_id': move.product_uom.id, 'picking_id': move.picking_id.id,
+            'uom_id': move.uom_id.id, 'picking_id': move.picking_id.id,
             'location_id': move.location_id.id,
             'location_dest_id': move.location_dest_id.id}) for lot, qty in pairs]
 
@@ -150,10 +150,9 @@ class TestNegative(ToleranceCommon):
     # returns, changed orders, several receipts
 
     def _return(self, picking, quantity, refund=True):
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=picking.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.write({'quantity': quantity, 'to_refund': refund})
-        returned = wizard._create_return()
+        returned = picking._create_return()
+        returned.move_ids.write({'product_uom_qty': quantity, 'to_refund': refund})
+        returned.action_confirm()
         returned.move_ids.quantity = quantity
         self.assertEqual(self._validate(returned), 'done')
         return returned
@@ -162,10 +161,10 @@ class TestNegative(ToleranceCommon):
         order, picking = self._filled(self.block, 1000)
         self.assertEqual(self._validate(picking), 'done')
         returned = self._return(picking, 100)
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=returned.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.quantity = 151
-        again = wizard._create_return()
+        returned = returned._create_return()
+        returned.move_ids.product_uom_qty = 151
+        returned.action_confirm()
+        again = returned
         again.move_ids.quantity = 151
         with self.assertRaises(UserError):
             self._validate(again)
@@ -297,14 +296,17 @@ class TestNegative(ToleranceCommon):
         with self.assertRaises(AccessError):
             self.env[WINDOW].with_user(self.worker).create(
                 {'picking_ids': picking.ids, 'reason': 'forged'})
-        # without a window, plain Odoo refuses to add the line for this user
-        self.env.flush_all()
-        self.env.invalidate_all()
-        for marker in (True, 1):
-            with self.subTest(marker=marker), self.assertRaises(AccessError), \
-                    self.env.cr.savepoint():
-                picking.with_user(self.worker).with_context(
+
+    def test_qa_tol_131_marker_does_not_skip_the_warning(self):
+        """A made-up marker still leads to the warning window."""
+        order, picking = self._filled(self.warn, 1080)
+        picking.move_ids.picked = True
+        for marker in (True, 1, -1, '1'):
+            with self.subTest(marker=marker):
+                action = picking.with_user(self.worker).with_context(
                     dnw_skip_tolerance=marker).button_validate()
+                self.assertEqual(action['res_model'], WINDOW)
+                self.assertEqual(picking.state, 'assigned')
 
     def test_qa_tol_117_reason_is_escaped(self):
         order, picking = self._filled(self.warn, 1080)
@@ -350,9 +352,11 @@ class TestNegative(ToleranceCommon):
         self.env.flush_all()
         self.env.invalidate_all()
         with self.assertRaises(UserError):
-            picking.with_user(worker).button_validate()
+            picking.with_user(worker).with_context(
+                allowed_company_ids=company.ids).button_validate()
         picking.move_ids.quantity = 998
-        self.assertIs(picking.with_user(worker).button_validate(), True)
+        self.assertIs(picking.with_user(worker).with_context(
+                allowed_company_ids=company.ids).button_validate(), True)
         self.assertEqual(order.picking_ids, picking)
 
     def test_qa_tol_120_salesperson_opens_forms(self):
@@ -403,9 +407,10 @@ class TestNegative(ToleranceCommon):
         self.company.dnw_receipt_tolerance_id = self._rule(action='block')
         self.company.dnw_unordered_receipt_action = 'block'
         self.env['stock.quant']._update_available_quantity(self.block, stock, 100)
-        scrap = self.env['stock.scrap'].create(
-            {'product_id': self.block.id, 'scrap_qty': 5, 'location_id': stock.id})
-        scrap.action_validate()
+        scrap = self.env['stock.move'].create({
+            'product_id': self.block.id, 'product_uom_qty': 5, 'quantity': 5, 'is_scrap': True,
+            'location_id': stock.id, 'location_dest_id': self.company.scrap_location_id.id})
+        scrap._action_scrap()
         self.assertEqual(scrap.state, 'done')
         quant = self.env['stock.quant']._gather(self.block, stock)
         quant.inventory_quantity = 500
@@ -432,11 +437,11 @@ class TestNegative(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
-                'product_id': self.block.id, 'product_qty': 1, 'product_uom_id': tonne.id,
+                'product_id': self.block.id, 'product_qty': 1, 'uom_id': tonne.id,
                 'price_unit': 1})]})
         order.button_confirm()
         picking = self._receipt(order)
-        self.assertEqual(picking.move_ids.product_uom, self.kg)
+        self.assertEqual(picking.move_ids.uom_id, self.kg)
         picking.move_ids.quantity = 997
         self.assertEqual(self._validate(picking), 'done', '0.3% short, 0.5% is allowed')
 
@@ -447,7 +452,7 @@ class TestNegative(ToleranceCommon):
         order, picking = self._filled(self.warn, 10, ordered=10)
         self.env['stock.move.line'].create({
             'picking_id': picking.id, 'product_id': extra.id, 'quantity': 2, 'picked': True,
-            'product_uom_id': self.kg.id, 'location_id': picking.location_id.id,
+            'uom_id': self.kg.id, 'location_id': picking.location_id.id,
             'location_dest_id': picking.location_dest_id.id})
         picking.move_ids.picked = True
         with self.assertRaisesRegex(UserError, 'QA Scanned'):
@@ -465,7 +470,7 @@ class TestNegative(ToleranceCommon):
                     'partner_id': self.vendor.id,
                     'order_line': [Command.create({
                         'product_id': product.id, 'product_qty': 10,
-                        'product_uom_id': dozen.id, 'price_unit': 1})]})
+                        'uom_id': dozen.id, 'price_unit': 1})]})
                 order.button_confirm()
                 picking = self._receipt(order)
                 picking.move_ids.quantity = first
@@ -496,7 +501,7 @@ class TestNegative(ToleranceCommon):
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
                 'product_id': product.id, 'product_qty': 10,
-                'product_uom_id': self.env.ref('uom.product_uom_dozen').id, 'price_unit': 1})]})
+                'uom_id': self.env.ref('uom.product_uom_dozen').id, 'price_unit': 1})]})
         order.button_confirm()
         picking = self._receipt(order)
         picking.move_ids.quantity = 50

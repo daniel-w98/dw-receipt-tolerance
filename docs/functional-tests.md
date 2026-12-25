@@ -20,7 +20,7 @@ These tests show that the module does its job. Follow the steps in order. Use a 
 
 **Make an order:** **Purchase > Orders > Purchase Orders > New**. Choose vendor **Test Vendor**, add the product and quantity, **Confirm Order**. Create "Test Vendor" the first time.
 
-**Receive:** on the order, click the **Receipt** button at the top. On the **Operations** tab, type the received amount in **Quantity**, then **Validate**.
+**Receive:** on the order, click **Receive** (or the **Receipt** button at the top). On the **Operations** tab, type the received amount in **Quantity**, then **Validate**.
 
 Quantities may show with decimals, for example 1,000.00 kg.
 
@@ -85,14 +85,14 @@ Requirements: TOL-04
 ### FT-TOL-10 A second line cannot get around the block
 Requirements: TOL-05, TOL-09
 - Setup: product "Sheet H", rule Steel block.
-- Steps: order 1,000. As Warehouse Worker, open the receipt, keep Quantity 1,000, **Add a line** with Sheet H and quantity 500, save, **Validate**.
+- Steps: order 1,000. As Warehouse Worker, open the receipt, keep Quantity 1,000, **Add a Product** Sheet H with quantity 500, save, **Validate**. If Odoo first asks about moves with no demand, click **Keep lines**.
 - Expected: error, total 1,500, allowed 1,050.
 
 ### FT-TOL-11 A product nobody ordered
 Requirements: TOL-11
 - Setup: **Settings > Purchase**, **Unordered Products** = Block, Save.
-- Steps: order 10 of "Ordered item". As Warehouse Worker, on its receipt add a line "Extra item", quantity 3, validate. Then set the setting to Warn and validate again, giving a reason.
-- Expected: Block gives an error that "Extra item" is not on the purchase order. (With Allow, Odoo itself refuses this receipt for a user without Purchase rights.) Warn shows the window, and after Continue the receipt is Done. Nothing changes on the ordered product.
+- Steps: order 10 of "Ordered item". As Warehouse Worker, on its receipt use **Add a Product** to add "Extra item", quantity 3, validate. If Odoo first asks about moves with no demand, click **Keep lines**. Then set the setting to Warn and validate again, giving a reason.
+- Expected: Block gives an error that "Extra item" is not on the purchase order. (With Allow, Odoo 20 accepts this receipt, also from a user without Purchase rights.) Warn shows the window, and after Continue the receipt is Done. Nothing changes on the ordered product.
 - Afterwards: set it back to Allow.
 
 ### FT-TOL-12 One receipt, two results
@@ -103,7 +103,7 @@ Requirements: TOL-06
 
 ### FT-TOL-13 A waiting customer delivery is told
 Requirements: TOL-15
-- Setup: install Sales. In **Inventory > Configuration > Settings** tick **Replenish on Order (MTO)**. Product "Sheet K" with rule Steel warn, routes **Buy** and **Replenish on Order (MTO)** on the Inventory tab, and Test Vendor on the Purchase tab.
+- Setup: install Sales. In **Inventory > Configuration > Settings** tick **Replenish on Order (MTO)**. Product "Sheet K" with rule Steel warn, route **Replenish on Order (MTO)** on the Inventory tab, and Test Vendor on the Purchase tab. The **Buy** route comes from the warehouse.
 - Steps: **Sales**, new quotation for 1,000 of Sheet K, **Confirm**. Open the purchase order Odoo made, **Confirm Order**. Receive 998.
 - Expected: the sales delivery has a note that 2 kg were closed short. The delivery is not changed by the module.
 

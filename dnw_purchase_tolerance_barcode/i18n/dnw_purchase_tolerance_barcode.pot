@@ -4,16 +4,29 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20260817\n"
+"Project-Id-Version: Odoo Server 20.0+e-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 15:42+0000\n"
-"PO-Revision-Date: 2026-12-24 15:42+0000\n"
+"POT-Creation-Date: 2026-12-25 07:04+0000\n"
+"PO-Revision-Date: 2026-12-25 07:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: dnw_purchase_tolerance_barcode
+#: model:ir.module.module,description:base.module_dnw_purchase_tolerance_barcode
+msgid ""
+"\n"
+"Bridge between Receipt Tolerance and the Barcode app of Odoo Enterprise.\n"
+"A line that closes within tolerance is not announced as a backorder.\n"
+msgstr ""
+
+#. module: dnw_purchase_tolerance_barcode
+#: model:ir.module.module,summary:base.module_dnw_purchase_tolerance_barcode
+msgid "Barcode asks about a backorder only for lines that will really get one"
+msgstr ""
 
 #. module: dnw_purchase_tolerance_barcode
 #. odoo-javascript
@@ -29,6 +42,11 @@ msgstr ""
 #. module: dnw_purchase_tolerance_barcode
 #: model:ir.model.fields,field_description:dnw_purchase_tolerance_barcode.field_stock_picking__id
 msgid "ID"
+msgstr ""
+
+#. module: dnw_purchase_tolerance_barcode
+#: model:ir.module.module,shortdesc:base.module_dnw_purchase_tolerance_barcode
+msgid "Receipt Tolerance Barcode"
 msgstr ""
 
 #. module: dnw_purchase_tolerance_barcode

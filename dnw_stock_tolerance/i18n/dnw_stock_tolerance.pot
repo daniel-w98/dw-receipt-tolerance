@@ -4,16 +4,25 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:11+0000\n"
-"PO-Revision-Date: 2026-12-25 02:11+0000\n"
+"POT-Creation-Date: 2026-12-25 07:04+0000\n"
+"PO-Revision-Date: 2026-12-25 07:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: dnw_stock_tolerance
+#: model:ir.module.module,description:base.module_dnw_stock_tolerance
+msgid ""
+"\n"
+"Tolerance rules with a percentage over and under, an action (Allow, Warn or Block),\n"
+"a permission to pass a block and a window that asks for a reason.\n"
+"Install a module that applies the rules, for example Receipt Tolerance.\n"
+msgstr ""
 
 #. module: dnw_stock_tolerance
 #. odoo-python
@@ -235,6 +244,11 @@ msgid "Name"
 msgstr ""
 
 #. module: dnw_stock_tolerance
+#: model:res.groups.privilege,placeholder:dnw_stock_tolerance.dnw_privilege_tolerance
+msgid "No"
+msgstr ""
+
+#. module: dnw_stock_tolerance
 #: model_terms:ir.actions.act_window,help:dnw_stock_tolerance.dnw_accepted_action
 msgid "Nothing was accepted outside the limits"
 msgstr ""
@@ -293,8 +307,18 @@ msgid "Reason"
 msgstr ""
 
 #. module: dnw_stock_tolerance
+#: model:ir.module.module,summary:base.module_dnw_stock_tolerance
+msgid "Rules for how much more or less than ordered is accepted"
+msgstr ""
+
+#. module: dnw_stock_tolerance
 #: model:ir.model,name:dnw_stock_tolerance.model_stock_move
 msgid "Stock Move"
+msgstr ""
+
+#. module: dnw_stock_tolerance
+#: model:ir.module.module,shortdesc:base.module_dnw_stock_tolerance
+msgid "Stock Tolerance Rules"
 msgstr ""
 
 #. module: dnw_stock_tolerance

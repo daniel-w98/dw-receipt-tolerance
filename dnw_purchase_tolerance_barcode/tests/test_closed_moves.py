@@ -105,7 +105,9 @@ class TestClosedMoves(ToleranceCommon):
     def test_bar_02_screen_left_and_opened_again(self):
         """Odoo's own call when the Barcode screen is left, then the question again."""
         order, picking = self._entered(998)
-        picking.move_ids.with_user(self.worker).post_barcode_process(
+        # Odoo 20 itself needs purchase rights here, also without this module
+        buyer = self._new_user('dnw_both', 'stock.group_stock_user', 'purchase.group_purchase_user')
+        picking.move_ids.with_user(buyer).post_barcode_process(
             {picking.move_ids.id: {'quantity_done': 998, 'reserved_uom_qty': 1000}})
         self.assertEqual(self._closed(picking), picking.move_ids)
         self.assertEqual(self._barcode_validate(picking), 'done')

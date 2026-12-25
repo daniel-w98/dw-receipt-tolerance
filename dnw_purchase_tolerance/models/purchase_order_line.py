@@ -71,11 +71,11 @@ class PurchaseOrderLine(models.Model):
 
     def _dnw_get_uom(self):
         """The smaller of the order unit and the product unit, so a large unit loses nothing."""
-        return min(self.product_uom_id, self.product_id.uom_id, key=lambda uom: uom.factor)
+        return min(self.uom_id, self.product_id.uom_id, key=lambda uom: uom.factor)
 
     def _dnw_to_uom(self, quantity):
         """A quantity in the order unit, expressed in the unit of the limits."""
-        return self.product_uom_id._compute_quantity(quantity, self._dnw_get_uom(), round=False)
+        return self.uom_id._compute_quantity(quantity, self._dnw_get_uom(), round=False)
 
     def _dnw_get_received_before(self):
         """What earlier transfers brought in, in the unit of the limits.
@@ -85,7 +85,7 @@ class PurchaseOrderLine(models.Model):
         `_prepare_qty_received`.
         """
         uom = self._dnw_get_uom()
-        if self.product_uom_id == self.product_id.uom_id or self.qty_received_method != 'stock_moves':
+        if self.uom_id == self.product_id.uom_id or self.qty_received_method != 'stock_moves':
             return self._dnw_to_uom(self.qty_received)
         total = 0
         for move in self._get_po_line_moves().filtered(lambda m: m.state == 'done'):

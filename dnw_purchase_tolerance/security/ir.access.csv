@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+dnw_access_tolerance_purchase_user,dnw.stock.tolerance purchase user,dnw.stock.tolerance,purchase.group_purchase_user,r,
+dnw_access_tolerance_purchase_manager,dnw.stock.tolerance purchase manager,dnw.stock.tolerance,purchase.group_purchase_manager,crud,
+dnw_access_tolerance_warning_purchase_user,dnw.stock.tolerance.warning purchase user,dnw.stock.tolerance.warning,purchase.group_purchase_user,ru,
+dnw_access_tolerance_warning_line_purchase_user,dnw.stock.tolerance.warning.line purchase user,dnw.stock.tolerance.warning.line,purchase.group_purchase_user,r,
+dnw_access_receipt_difference_purchase_user,dnw.receipt.difference purchase user,dnw.receipt.difference,purchase.group_purchase_user,r,
+dnw_receipt_difference_company_rule,Receipt Difference: user's companies,dnw.receipt.difference,,crud,"[('company_id', 'in', company_ids)]"

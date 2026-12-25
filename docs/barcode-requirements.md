@@ -1,6 +1,6 @@
 # Receipt tolerance in Barcode: requirements
 
-Odoo 19 Enterprise, Barcode app. New module `dnw_purchase_tolerance_barcode`, name **Receipt Tolerance Barcode**.
+Odoo 20 Enterprise, Barcode app. New module `dnw_purchase_tolerance_barcode`, name **Receipt Tolerance Barcode**.
 
 ## Problem
 
@@ -20,11 +20,11 @@ Ordered 1,000, entered 998, allowed under 0.5%. Barcode shows **Incomplete Trans
 
 **BAR-05 Other transfers unchanged** (must). Operation types other than receipts and dropship (delivery, internal, manufacturing) get no extra call and behave exactly as in Odoo. So do receipts with no line to close (no rule, billed on ordered quantity, goods still expected elsewhere).
 
-**BAR-06 No Purchase rights** (must). A warehouse user gets the same result, with no access error. The call returns only move ids of transfers the user can read.
+**BAR-06 No Purchase rights** (must). A warehouse user gets the same result, with no access error from this module. Odoo 20 itself needs purchase rights to leave the screen with an open quantity. The call returns only move ids of transfers the user can read.
 
 **BAR-07 Failed call** (must). If saving or asking fails, Odoo's normal error shows and nothing is validated. No window with wrong figures is shown. Pressing **Validate** again works.
 
-**BAR-08 Batch transfers** (must). BAR-02 to BAR-07 also apply to a batch of receipts, when `stock_barcode_picking_batch` is installed (no dependency on it).
+**BAR-08 Batch transfers** (must). BAR-02 to BAR-07 also apply to a batch of receipts, when batch transfers are turned on. In Odoo 20 they are part of Inventory and Barcode.
 
 **BAR-09 Say that it closed** (should). After the transfer is really Done, show once, in addition to Odoo's message:
 `Closed within tolerance, no backorder for: {products}.`
@@ -40,7 +40,7 @@ Ordered 1,000, entered 998, allowed under 0.5%. Barcode shows **Incomplete Trans
 | A 998, B 1,080 (Warn) | None, then **Outside the limits** | **Continue**: done, A closed. **Go back**: not done, no message |
 | A 900, B 1,080 (Warn) | Lists A, then **Outside the limits** | A backorder 100 |
 | Nothing entered at all | None | As Odoo: everything received |
-| A 998, operation type **Always** or **Never** | None (as Odoo) | A closed, no message (limit) |
+| A 998, B 900, operation type **Always** or **Never** | Lists B only | A closed, message. **Always**: B backorder 100. **Never**: no backorder |
 
 ## Decisions
 
@@ -53,10 +53,10 @@ Ordered 1,000, entered 998, allowed under 0.5%. Barcode shows **Incomplete Trans
 
 ## Limits
 
-- **Always** and **Never** show no window, so no message either. The note on the receipt and order still says what closed.
 - Batch with **Group batch lines**: one screen line can cover several moves. It is left out only if all its short moves close. If not, it stays with Odoo's totals, which include the closed part.
 - A transfer of type Internal is not asked about, even if it starts in a transit location and counts for a purchase order.
 - Seen in the code, not run: with two or more lots on one line, Odoo may count a quantity twice and show no window. This is Odoo's behaviour and is not changed.
+- Odoo 20 itself needs purchase rights to leave the Barcode screen with an open quantity, also without this module.
 - A real scanner and a phone are not tested.
 
 ## Notes for the developer

@@ -201,10 +201,9 @@ class TestReceiptExcess(ToleranceCommon):
         self.assertEqual(self._validate(picking, self.buyer), 'done')
         # Odoo added the product to the order with ordered quantity 0
         self.company.dnw_unordered_receipt_action = 'block'
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=picking.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.filtered(lambda r: r.product_id == item).quantity = 1
-        returned = wizard._create_return()
+        returned = picking._create_return()
+        returned.move_ids.filtered(lambda r: r.product_id == item).product_uom_qty = 1
+        returned.action_confirm()
         returned.move_ids.quantity = 1
         self.assertEqual(self._validate(returned), 'done', 'returns are not checked')
         again = self._order((item, 10))

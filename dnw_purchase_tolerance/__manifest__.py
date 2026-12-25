@@ -1,6 +1,6 @@
 {
     'name': 'Receipt Tolerance',
-    'version': '19.0.1.1.0',
+    'version': '20.0.1.1.0',
     'category': 'Supply Chain/Purchase',
     'summary': 'Close small shortages, warn or block when a receipt brings too much',
     'description': """
@@ -14,8 +14,7 @@ or is blocked. Products that are not on the purchase order can be warned or bloc
     'license': 'LGPL-3',
     'depends': ['dnw_stock_tolerance', 'purchase_stock'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/dnw_receipt_difference_security.xml',
+        'security/ir.access.csv',
         'views/dnw_stock_tolerance_menus.xml',
         'views/product_views.xml',
         'views/res_partner_views.xml',

@@ -48,7 +48,7 @@ class StockMove(models.Model):
         own quantity is rounded in the product unit."""
         lines = self.move_line_ids.filtered('picked') if self.picked else self.move_line_ids
         return sum(
-            line.product_uom_id._compute_quantity(line.quantity, uom, round=False)
+            line.uom_id._compute_quantity(line.quantity, uom, round=False)
             for line in lines)
 
     def _dnw_get_received(self):
@@ -195,5 +195,5 @@ class StockMove(models.Model):
             moves = moves.move_dest_ids - seen
         return seen.filtered(
             lambda move: move.state not in ('done', 'cancel')
-            and 'customer' in (move.location_dest_id.usage, move.location_final_id.usage)
+            and 'customer' in (move.location_dest_id.usage, move.forecasted_location_id.usage)
         ).picking_id

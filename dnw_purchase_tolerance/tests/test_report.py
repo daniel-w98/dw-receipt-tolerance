@@ -64,10 +64,9 @@ class TestReport(ToleranceCommon):
 
     def _return(self, picking, quantity, refund=True):
         """Return part of a receipt to the vendor."""
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=picking.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.write({'quantity': quantity, 'to_refund': refund})
-        returned = wizard._create_return()
+        returned = picking._create_return()
+        returned.move_ids.write({'product_uom_qty': quantity, 'to_refund': refund})
+        returned.action_confirm()
         returned.move_ids.write({'quantity': quantity, 'picked': True})
         returned._action_done()
         return returned
@@ -77,7 +76,7 @@ class TestReport(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
-                'product_id': product.id, 'product_qty': quantity, 'product_uom_id': uom.id,
+                'product_id': product.id, 'product_qty': quantity, 'uom_id': uom.id,
                 'price_unit': 12, **values})]})
         order.button_confirm()
         return order
@@ -244,7 +243,7 @@ class TestReport(ToleranceCommon):
         first, second = self._product('DNW A'), self._product('DNW B')
         self.env['mrp.bom'].create({
             'product_tmpl_id': kit.product_tmpl_id.id, 'type': 'phantom', 'product_qty': 1,
-            'product_uom_id': self.kg.id,
+            'uom_id': self.kg.id,
             'bom_line_ids': [Command.create({'product_id': first.id, 'product_qty': 2}),
                              Command.create({'product_id': second.id, 'product_qty': 1})]})
         order = self._order((kit, 10))

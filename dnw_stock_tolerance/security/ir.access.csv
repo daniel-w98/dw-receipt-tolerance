@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+dnw_access_tolerance_stock_user,dnw.stock.tolerance stock user,dnw.stock.tolerance,stock.group_stock_user,r,
+dnw_access_tolerance_stock_manager,dnw.stock.tolerance stock manager,dnw.stock.tolerance,stock.group_stock_manager,crud,
+dnw_access_tolerance_warning,dnw.stock.tolerance.warning stock user,dnw.stock.tolerance.warning,stock.group_stock_user,ru,
+dnw_access_tolerance_warning_line,dnw.stock.tolerance.warning.line stock user,dnw.stock.tolerance.warning.line,stock.group_stock_user,r,
+dnw_stock_tolerance_company_rule,Tolerance Rule: user's companies,dnw.stock.tolerance,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

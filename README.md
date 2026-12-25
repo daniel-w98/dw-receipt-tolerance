@@ -1,4 +1,4 @@
-# Receipt Tolerance for Odoo 19
+# Receipt Tolerance for Odoo 20
 
 Set once how much difference is acceptable on a purchase receipt. Small shortages close without a backorder. Too much asks for a reason or is blocked. Free and open source, for Community and Enterprise.
 
@@ -29,17 +29,17 @@ Set once how much difference is acceptable on a purchase receipt. Small shortage
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `20.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Receipt Tolerance** and press **Activate**.
 
-Already using version 1.0.0? Upgrade **Stock Tolerance Rules** (`-u dnw_stock_tolerance`). This also upgrades Receipt Tolerance. Upgrading only Receipt Tolerance is not enough.
+Upgrading a database with data from Odoo 19 to Odoo 20 has not been tested.
 
 Try new modules on a copy of your database first. The [user guide](docs/user-guide.md) shows the setup and daily use. Known limits are in the README of each module.
 
 ## How it is tested
 
-Automatic tests on Community, on Enterprise and on an empty database, and tests on the real screens. The Barcode module runs on Enterprise only.
+Automatic tests on a new database, on Community and on Enterprise, also with many other apps installed, and tests on the real screens. The Barcode module runs on Enterprise only.
 
 | | Requirements | Test plan | Test report |
 |---|---|---|---|

@@ -64,7 +64,7 @@ class TestFixes(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [Command.create({
-                'product_id': product.id, 'product_qty': 10, 'product_uom_id': dozen.id,
+                'product_id': product.id, 'product_qty': 10, 'uom_id': dozen.id,
                 'price_unit': 1})]})
         order.button_confirm()
         line = order.order_line
@@ -73,10 +73,9 @@ class TestFixes(ToleranceCommon):
         self._validate(picking, skip_backorder=True)
         self.assertEqual(line._dnw_get_received_before(), 50)
         for to_refund, expected in ((False, 50), (True, 43)):
-            wizard = self.env['stock.return.picking'].with_context(
-                active_id=picking.id, active_model='stock.picking').create({})
-            wizard.product_return_moves.write({'quantity': 7, 'to_refund': to_refund})
-            returned = wizard._create_return()
+            returned = picking._create_return()
+            returned.move_ids.write({'product_uom_qty': 7, 'to_refund': to_refund})
+            returned.action_confirm()
             returned.move_ids.write({'quantity': 7, 'picked': True})
             returned._action_done()
             with self.subTest(to_refund=to_refund):
@@ -96,12 +95,12 @@ class TestFixes(ToleranceCommon):
                         'partner_id': self.vendor.id,
                         'order_line': [Command.create({
                             'product_id': product.id, 'product_qty': ordered,
-                            'product_uom_id': order_uom.id, 'price_unit': 1})]})
+                            'uom_id': order_uom.id, 'price_unit': 1})]})
                     order.button_confirm()
                     picking = self._receipt(order)
                     move = picking.move_ids
                     # typed in kg in the detailed operations: tonnes only have 2 decimals
-                    move.move_line_ids.write({'product_uom_id': self.kg.id, 'quantity': kilos})
+                    move.move_line_ids.write({'uom_id': self.kg.id, 'quantity': kilos})
                     if expected == 'blocked':
                         with self.assertRaisesRegex(
                                 UserError, '1,001.00 kg, but only 1,000.00 kg'):
@@ -137,17 +136,19 @@ class TestFixes(ToleranceCommon):
         warning.reason = 'for the other receipt'
         self.assertEqual(self._validate(picking, dnw_skip_tolerance=warning.id), WINDOW)
 
-    def test_tol_11_rights_only_for_listed_products(self):
+    def test_tol_11_product_added_after_the_window(self):
         listed, later = self._product('DNW Listed'), self._product('DNW Later')
         self.company.dnw_unordered_receipt_action = 'warn'
         order, picking = self._filled(self.warn, 10, ordered=10)
         self._add_move(picking, listed, 3)
         warning = self._open_warning(picking)
         warning.reason = 'sample'
-        # added after the window was made: plain Odoo rights apply to it
+        # added after the window was made: Odoo 20 lets a warehouse user receive it, the history tells
         self._add_move(picking, later, 1)
-        with self.assertRaises(AccessError):
-            warning.action_continue()
+        # Odoo first asks about a line without a quantity on the order: answered with yes
+        warning.with_context(skip_zero_demand_check=True).action_continue()
+        self.assertEqual(picking.state, 'done')
+        self.assertIn('DNW Later', self._bodies(order))
 
     def test_tol_08_purchase_user_without_inventory(self):
         self._skip_without_inventory_rights()

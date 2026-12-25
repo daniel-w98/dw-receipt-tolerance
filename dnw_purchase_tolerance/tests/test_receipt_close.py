@@ -78,12 +78,12 @@ class TestReceiptClose(ToleranceCommon):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
             'order_line': [(0, 0, {
-                'product_id': product.id, 'product_qty': 100, 'product_uom_id': dozen.id,
+                'product_id': product.id, 'product_qty': 100, 'uom_id': dozen.id,
                 'price_unit': 1})]})
         order.button_confirm()
         picking = self._receipt(order)
         move = picking.move_ids
-        self.assertEqual(move.product_uom, unit, 'the order is in dozens, the receipt in pieces')
+        self.assertEqual(move.uom_id, unit, 'the order is in dozens, the receipt in pieces')
         move.quantity = 1190
         self.assertEqual(self._validate(picking), 'done')
         self.assertEqual(order.picking_ids, picking)
@@ -126,10 +126,9 @@ class TestReceiptClose(ToleranceCommon):
 
     def test_tol_05_return_lowers_received(self):
         order, picking, result = self._receive(1000)
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=picking.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.quantity = 4
-        returned = wizard._create_return()
+        returned = picking._create_return()
+        returned.move_ids.product_uom_qty = 4
+        returned.action_confirm()
         returned.move_ids.quantity = 4
         self.assertEqual(self._validate(returned), 'done', 'a return is not checked')
         self.assertEqual(order.order_line.qty_received, 996)

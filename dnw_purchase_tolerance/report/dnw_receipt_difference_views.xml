@@ -20,8 +20,8 @@
             <list create="false" edit="false" delete="false">
                 <field name="date_received" options="{'show_time': False}"/>
                 <field name="order_id" string="Order"/>
-                <field name="partner_id"/>
-                <field name="product_id"/>
+                <field name="partner_id" width="[120]"/>
+                <field name="product_id" width="[130]"/>
                 <field name="categ_id" optional="hide"/>
                 <field name="user_id" optional="hide"/>
                 <field name="date_order" optional="hide"/>
@@ -39,8 +39,8 @@
                 <field name="result" widget="badge" decoration-warning="result in ('over', 'unordered')"
                        decoration-danger="result == 'short'" decoration-info="result == 'open'"
                        decoration-success="result == 'exact'"/>
-                <field name="limit_status" optional="show"/>
-                <button name="action_open_order" type="object" title="Open the order" icon="fa-external-link"/>
+                <field name="limit_status" width="115px" optional="show"/>
+                <button name="action_open_order" type="object" title="Open the order" icon="east" width="40px"/>
             </list>
         </field>
     </record>

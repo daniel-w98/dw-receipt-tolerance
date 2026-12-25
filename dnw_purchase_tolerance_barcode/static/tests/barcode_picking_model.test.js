@@ -20,7 +20,7 @@ function makeModel({ closedIds, pickingType = "incoming", state = "done" }) {
         resModel: "stock.picking",
         resId: 7,
         record: { id: 7, picking_type_code: pickingType, state: "assigned" },
-        config: { create_backorder: "ask" },
+        config: { show_backorder_dialog: true, create_backorder: "ask" },
         currentState: { lines: [line(1, 998, "A"), line(2, 900, "B")] },
         groups: {},
         showBackOrderDialog: true,

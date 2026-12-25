@@ -95,7 +95,7 @@ class TestFlows(ToleranceCommon):
         first, second = self._product('DNW A'), self._product('DNW B')
         self.env['mrp.bom'].create({
             'product_tmpl_id': kit.product_tmpl_id.id, 'type': 'phantom', 'product_qty': 1,
-            'product_uom_id': self.kg.id,
+            'uom_id': self.kg.id,
             'bom_line_ids': [Command.create({'product_id': first.id, 'product_qty': 2}),
                              Command.create({'product_id': second.id, 'product_qty': 1})]})
         self.company.dnw_unordered_receipt_action = 'block'
@@ -120,6 +120,7 @@ class TestFlows(ToleranceCommon):
         route = self.env.ref('stock.route_warehouse0_mto')
         route.active = True
         buy = self.warehouse.buy_pull_id.route_id
+        (route | buy).product_selectable = True
         self.product.route_ids = route | buy
         self.product.seller_ids = [Command.create({'partner_id': self.vendor.id})]
         stock = self.warehouse.lot_stock_id
@@ -130,7 +131,7 @@ class TestFlows(ToleranceCommon):
             'move_ids': [Command.create({
                 'product_id': self.product.id, 'product_uom_qty': 1000,
                 'procure_method': 'make_to_order', 'location_id': stock.id,
-                'location_dest_id': customers.id, 'location_final_id': customers.id})]})
+                'location_dest_id': customers.id, 'forecasted_location_id': customers.id})]})
         delivery.action_confirm()
         order = self.env['purchase.order'].search([('partner_id', '=', self.vendor.id)])
         order.button_confirm()

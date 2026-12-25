@@ -35,7 +35,7 @@ class DnwReceiptDifference(models.Model):
         string='Limit Status', readonly=True)
 
     @property
-    def _table_query(self):
+    def _table_sql(self) -> SQL:
         """One row per order line of an order with receipts, computed when it is read.
 
         `m` sums up the stock moves of each line, by the rules Odoo uses for the received
@@ -46,7 +46,7 @@ class DnwReceiptDifference(models.Model):
         inter = self.env.ref('stock.stock_location_inter_company', raise_if_not_found=False)
         # the column only exists with subcontracting
         subcontract = SQL('OR sm.is_subcontract' if 'is_subcontract' in self.env['stock.move']._fields else '')
-        return SQL("""
+        return SQL("""(
             WITH moves AS (
                 SELECT sm.id, sm.purchase_line_id AS line_id, sm.state, sm.date, sm.product_id,
                        COALESCE(dest.usage = 'supplier' OR (origin.id IS NOT NULL AND (
@@ -84,9 +84,9 @@ class DnwReceiptDifference(models.Model):
              LEFT JOIN LATERAL (
                        SELECT sum(ml.quantity * move_uom.factor / product_uom.factor) AS quantity
                          FROM stock_move_line ml
-                         JOIN uom_uom move_uom ON move_uom.id = ml.product_uom_id
+                         JOIN uom_uom move_uom ON move_uom.id = ml.uom_id
                          JOIN uom_uom product_uom ON product_uom.id = t.uom_id
-                        WHERE ml.move_id = mv.id AND mv.state = 'done' AND l.product_uom_id <> t.uom_id
+                        WHERE ml.move_id = mv.id AND mv.state = 'done' AND l.uom_id <> t.uom_id
                        ) detail ON TRUE
               GROUP BY mv.line_id
             ),
@@ -104,7 +104,7 @@ class DnwReceiptDifference(models.Model):
                        COALESCE(o.date_received, o.order_date_received) AS date_received,
                        t.uom_id, o.waiting,
                        l.product_qty * line_uom.factor / product_uom.factor AS ordered,
-                       CASE WHEN l.product_uom_id <> t.uom_id AND o.own_done THEN COALESCE(o.moved, 0)
+                       CASE WHEN l.uom_id <> t.uom_id AND o.own_done THEN COALESCE(o.moved, 0)
                             ELSE COALESCE(l.qty_received, 0) * line_uom.factor / product_uom.factor
                        END AS received,
                        -- product units in one limit unit: the smaller of the two units
@@ -124,7 +124,7 @@ class DnwReceiptDifference(models.Model):
                   JOIN res_currency cur ON cur.id = c.currency_id
                   JOIN product_product p ON p.id = l.product_id
                   JOIN product_template t ON t.id = p.product_tmpl_id
-                  JOIN uom_uom line_uom ON line_uom.id = l.product_uom_id
+                  JOIN uom_uom line_uom ON line_uom.id = l.uom_id
                   JOIN uom_uom product_uom ON product_uom.id = t.uom_id
                  WHERE po.state IN ('purchase', 'done') AND l.display_type IS NULL AND o.order_received
             ),
@@ -167,7 +167,7 @@ class DnwReceiptDifference(models.Model):
                         WHEN total_steps > most_steps OR total_steps < least_steps THEN 'outside'
                         ELSE 'within' END AS limit_status
               FROM r
-            """,
+        )""",
             inter=inter.id if inter else 0, subcontract=subcontract, step=f'{10 ** -digits:.{digits}f}')
 
     def action_open_order(self):

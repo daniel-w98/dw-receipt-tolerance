@@ -5,15 +5,15 @@ Quality assurance for `dnw_stock_tolerance` and `dnw_purchase_tolerance`.
 ## Scope
 
 In: requirements TOL-01 to TOL-20, access rights, speed with 200 lines, install and uninstall.
-Out: deliveries, vendor bills, Odoo 18.
+Out: deliveries, vendor bills, older Odoo versions.
 
 ## Environments
 
 | Name | What it is |
 |---|---|
-| Community test | Odoo 19 Community with Sales, Purchase, Inventory, Dropship, Manufacturing, Subcontracting, Batch, POS, Product Expiry |
-| Enterprise test | The same plus Accounting, Barcode, Quality |
-| Clean | Empty database, only what the modules depend on, once with Community and once with Enterprise addons |
+| Community test | New Odoo 20 Community database with only what the modules need |
+| Community, many apps | Sales, Purchase, Inventory, Accounting, Manufacturing, Subcontracting, Landed Costs, Dropshipping, Repair, Maintenance, Point of Sale, employees at the till, Projects |
+| Enterprise, many apps | The same apps with the Enterprise addons |
 | Screens | Demo databases, one Community and one Enterprise, in a desktop browser |
 
 ## Test types
@@ -71,7 +71,7 @@ Tests of an app that is not installed are skipped.
 | QA-TOL-34 | TOL-11 | negative | Screen: unordered product, Block then Warn | Error, then window | screen CE |
 | QA-TOL-35 | TOL-03, TOL-16 | positive | Screen: menus, product, category, vendor, permission on user | Labels as requirements | screen |
 | QA-TOL-36 | TOL-08 | edge | Narrow window (420 px): warn window | Usable | screen CE |
-| QA-TOL-37 | TOL-06 | positive | Barcode: receive 998 with on-screen buttons | Line closed, no backorder. Barcode still announces one (known limit) | screen EE |
+| QA-TOL-37 | TOL-06 | positive | Barcode: receive 998 with on-screen buttons, with the bridge module | Line closed, no backorder window | screen EE |
 | QA-TOL-38 | TOL-08 | positive | Barcode: 1,080, Go back, Continue | Window, then done | screen EE |
 | QA-TOL-39 | TOL-09 | negative | Barcode: block as warehouse user | Error, not validated | screen EE |
 | QA-TOL-101 | TOL-06, TOL-08 | edge | Warn window, then Odoo's window, No Backorder | One note each, no backorder | auto |
