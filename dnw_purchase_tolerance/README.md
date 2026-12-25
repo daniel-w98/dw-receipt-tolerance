@@ -47,6 +47,16 @@ A rule with 5% over, 0.5% under and action Warn:
 | Warn | Everyone who can validate may continue with a reason |
 | Block | Needs the permission and a reason |
 
+## Reports
+
+- **Purchase > Reporting > Receipt Differences**: ordered against received for each order line, with
+  the difference in quantity, percent and value. Grouped by vendor, over and short. The list opens
+  the order. A line that still waits for goods is shown as open, not as short.
+- **Inventory > Reporting > Accepted Outside Limits**: receipts that somebody accepted outside the
+  limits, with who, when and why. The same three fields are on the receipt.
+
+Purchase administrators see the first report and Inventory administrators the second.
+
 ## Permissions
 
 | Who | Rules |
@@ -93,6 +103,11 @@ itself refuses receipts to a user without Inventory rights.
   does the same. Two steps are tested.
 - With multi-step deliveries, the note is on the transfer to the customer (from the code, tested
   with one step).
+- **Receipt Differences** uses the ordered quantity of today. If the order was changed after the receipt, the row changes too.
+- A line added by hand on the receipt, for a product that is also on the order, is not linked to the order line. The report then shows the order line as short.
+- A product that is not on the order gives no row when Odoo does not add it to the order.
+- Values are in the currency of each company. Do not add up companies with different currencies.
+- Receipts accepted before this version are not in **Accepted Outside Limits**. The reason is only in their history.
 - Do not install together with OCA `purchase_stock_restrict_over_receipt`, which blocks every
   excess (from its description, not tested).
 
@@ -102,10 +117,16 @@ itself refuses receipts to a user without Inventory rights.
   company) and company; `dnw_unordered_receipt_action` on company; `dnw_tolerance_set`,
   `dnw_tolerance_over`, `dnw_tolerance_under`, `dnw_tolerance_action` on purchase order lines.
   Users and imports cannot write the last four.
+- `dnw.receipt.difference` is a read only report model. It stores nothing.
 - Extended methods: `purchase.order.button_approve`, `purchase.order.line.create` and `write`,
   `stock.picking._check_backorder`, `stock.move._action_done` and
   `_split`.
 - Uninstalling removes the rules, fields and saved limits. Orders, receipts and notes stay.
+
+## Upgrade from 1.0.0
+
+Upgrade **Stock Tolerance Rules** (`-u dnw_stock_tolerance`). This also upgrades Receipt Tolerance.
+Upgrading only Receipt Tolerance is not enough.
 
 ## Tests
 

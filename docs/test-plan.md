@@ -4,7 +4,7 @@ Quality assurance for `dnw_stock_tolerance` and `dnw_purchase_tolerance`.
 
 ## Scope
 
-In: requirements TOL-01 to TOL-18, access rights, speed with 200 lines, install and uninstall.
+In: requirements TOL-01 to TOL-20, access rights, speed with 200 lines, install and uninstall.
 Out: deliveries, vendor bills.
 
 ## Environments

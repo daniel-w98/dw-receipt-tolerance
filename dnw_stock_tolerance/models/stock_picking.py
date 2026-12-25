@@ -1,11 +1,37 @@
-from odoo import _, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 from odoo.fields import Command
 
 from .stock_move import PASS_GROUP
 
+ACCEPT_FIELDS = {'dnw_accept_reason', 'dnw_accept_user_id', 'dnw_accept_date'}
+
 
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
+
+    dnw_accept_reason = fields.Text(string='Accept Reason', readonly=True, copy=False)
+    dnw_accept_user_id = fields.Many2one(
+        'res.users', string='Accepted By', readonly=True, copy=False)
+    dnw_accept_date = fields.Datetime(string='Accepted On', readonly=True, copy=False)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Refuse an acceptance given at creation, also through a default in the context."""
+        pickings = super().create(vals_list)
+        if not self.env.su and any(picking[name] for picking in pickings for name in ACCEPT_FIELDS):
+            self._dnw_raise_accept_fields()
+        return pickings
+
+    def write(self, vals):
+        """Only this module, with system rights, may set who accepted a transfer."""
+        if not self.env.su and ACCEPT_FIELDS & vals.keys():
+            self._dnw_raise_accept_fields()
+        return super().write(vals)
+
+    def _dnw_raise_accept_fields(self):
+        """Say why the change is refused."""
+        raise UserError(_("Who accepted a transfer, when and why cannot be changed by hand."))
 
     def _pre_action_done_hook(self):
         """Check the limits before Odoo asks its own questions, so a window can still be shown."""

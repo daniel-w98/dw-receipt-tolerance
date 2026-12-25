@@ -1,6 +1,6 @@
 from markupsafe import Markup
 
-from odoo import _, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import formatLang
 
@@ -73,6 +73,12 @@ class StockMove(models.Model):
             lines = self.env['dnw.stock.tolerance.warning.line']
             body = Markup('<br/>').join(
                 [title] + [lines.new(problem['vals']).description for problem in accepted])
+            # sudo: the acceptance fields are closed to users
+            picking.sudo().write({
+                'dnw_accept_reason': warning.reason.strip(),
+                'dnw_accept_user_id': self.env.uid,
+                'dnw_accept_date': fields.Datetime.now(),
+            })
             # sudo: a warehouse user may have no access to the order
             picking.sudo().message_post(body=body)
             for order in {problem['order'] for problem in accepted}:

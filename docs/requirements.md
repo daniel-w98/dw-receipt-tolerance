@@ -90,6 +90,10 @@ Accept: a warehouse user without Purchase rights validates, continues and gets t
 
 **TOL-17 Two companies** (must). Rule fields on product, category and vendor differ per company. The default rule and Unordered Products belong to the company. The order's company decides, not the company the user has open.
 
+**TOL-19 Receipt Differences** (should, version 1.1.0). A report for purchase administrators compares ordered and received for each order line, in quantity, percent and value, for each vendor. A line with an open receipt is not short. Other units, returns and several companies are counted right.
+
+**TOL-20 Accepted Outside Limits** (should, version 1.1.0). The receipt keeps who accepted it outside the limits, when and why. Users cannot change this. Inventory administrators have a list of these receipts.
+
 **TOL-18 Uninstall** (must). Both modules uninstall cleanly on Community and Enterprise.
 Accept: rules, fields and saved limits go. Orders, receipts and notes stay. Odoo behaves as before.
 

@@ -48,3 +48,25 @@ The full list is in the module README.
 - Point of Sale (by reading the code it is not checked), landed costs, intercompany, two users at the same moment.
 - On the screens: kits, buy to order, two companies, operation type Always. Automatic tests cover them where the apps are installed.
 - Upgrade of a database from another Odoo version.
+
+## Version 1.1.0: the two reports
+
+Date: 25 December 2026. Module version 17.0.1.1.0 of Receipt Tolerance and Stock Tolerance Rules.
+
+| Database | Tests | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| Community with related apps | 126 | 122 | 0 | 4 |
+| Enterprise with related apps | 139 | 132 | 0 | 7 |
+| Only what the modules need | 126 | 115 | 0 | 11 |
+
+The Enterprise run includes the Barcode module. Passed = tests minus skipped. The new tests cover over, short, open, exact and unordered lines, other units, returns, companies, access rights, and who accepted a receipt.
+
+Screens, Community and Enterprise, with 15 orders of 4 vendors:
+
+- the values were worked out by hand, for example 138 kg over at 1.40 is 193.20 and 19 kg short at 9.20 is 174.80;
+- table by vendor, list, button to the order, list of accepted receipts, and the fields on the receipt;
+- the order that still waits for 120 kg is not counted as short.
+
+Also checked: upgrade from 1.0.0, uninstall, and a table of 20,000 lines (0.2 to 0.4 seconds).
+
+Not tested: right to left languages, and a real company database.

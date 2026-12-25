@@ -1,6 +1,6 @@
 {
     'name': 'Stock Tolerance Rules',
-    'version': '17.0.1.0.0',
+    'version': '17.0.1.1.0',
     'category': 'Supply Chain/Inventory',
     'summary': 'Rules for how much more or less than ordered is accepted',
     'description': """
@@ -17,6 +17,7 @@ Install a module that applies the rules, for example Receipt Tolerance.
         'security/dnw_stock_tolerance_security.xml',
         'security/ir.model.access.csv',
         'views/dnw_stock_tolerance_views.xml',
+        'views/stock_picking_views.xml',
         'wizard/dnw_stock_tolerance_warning_views.xml',
     ],
     'images': ['static/description/cover.png', 'static/description/cover_screenshot.png'],

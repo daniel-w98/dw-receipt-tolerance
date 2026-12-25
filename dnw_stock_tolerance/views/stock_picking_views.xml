@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_picking_view_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.dnw.tolerance</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="dnw_accept_user_id" invisible="not dnw_accept_date"/>
+                <field name="dnw_accept_date" invisible="not dnw_accept_date"/>
+                <field name="dnw_accept_reason" invisible="not dnw_accept_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="dnw_picking_view_search" model="ir.ui.view">
+        <field name="name">stock.picking.search.dnw.tolerance</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="dnw_accepted" string="Accepted Outside Limits"
+                        domain="[('dnw_accept_date', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="dnw_accepted_view_list" model="ir.ui.view">
+        <field name="name">stock.picking.list.dnw.accepted</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree create="false" default_order="dnw_accept_date desc">
+                <field name="dnw_accept_date"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="origin"/>
+                <field name="dnw_accept_user_id" widget="many2one_avatar_user"/>
+                <field name="dnw_accept_reason"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dnw_accepted_view_search" model="ir.ui.view">
+        <field name="name">stock.picking.search.dnw.accepted</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Transfer"/>
+                <field name="partner_id"/>
+                <field name="origin"/>
+                <field name="dnw_accept_user_id"/>
+                <field name="dnw_accept_reason"/>
+                <filter name="accept_date" string="Accepted On" date="dnw_accept_date"/>
+                <group>
+                    <filter name="group_user" string="Accepted By" context="{'group_by': 'dnw_accept_user_id'}"/>
+                    <filter name="group_partner" string="Contact" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'dnw_accept_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dnw_accepted_action" model="ir.actions.act_window">
+        <field name="name">Accepted Outside Limits</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="dnw_accepted_view_list"/>
+        <field name="search_view_id" ref="dnw_accepted_view_search"/>
+        <field name="domain">[('dnw_accept_date', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing was accepted outside the limits</p>
+        </field>
+    </record>
+
+    <menuitem id="dnw_accepted_menu" name="Accepted Outside Limits"
+              parent="stock.menu_warehouse_report" action="dnw_accepted_action" sequence="110"/>
+</odoo>
