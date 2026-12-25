@@ -8,7 +8,7 @@ Set tolerance limits per product, category, vendor or company.
 A small shortage closes the order line without a backorder. Too much asks for a reason
 or is blocked. Products that are not on the purchase order can be warned or blocked.
 """,
-    'author': 'Daniel Widjojo',
+    'author': 'Daniel Widjojo, danielwidjojo.dev',
     'website': 'https://danielwidjojo.dev',
     'support': 'hello@danielwidjojo.dev',
     'license': 'LGPL-3',
